@@ -1,0 +1,100 @@
+---
+title: "Less than or at most?"
+vignette: >
+  %\VignetteIndexEntry{Less than or at most?}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    include-in-header: vignette-theme.html
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 7
+    fig.height: 4.3
+---
+
+"At most 3" includes 3, and "less than 3" does not. For counts, this changes the
+probability. For measurements, it does not.
+
+<figure><img class="only-light" src="../man/figures/strict-bounds.svg" alt="Three graphs. At most 3, for a Poisson distribution with mean 3: a solid dot at 3, the bar at 3 is filled, and the probability is 0.647. Less than 3: an open dot at 3, the bar at 3 is gray, and the probability is 0.423. The bar at 3 was worth 0.224. On a curve, here the standard normal distribution up to 1, a single value is a line without width, so less than 1 and at most 1 have the same probability, 0.841." style="width: 100%;" /><img class="only-dark" src="../man/figures/strict-bounds-dark.svg" alt="Three graphs. At most 3, for a Poisson distribution with mean 3: a solid dot at 3, the bar at 3 is filled, and the probability is 0.647. Less than 3: an open dot at 3, the bar at 3 is gray, and the probability is 0.423. The bar at 3 was worth 0.224. On a curve, here the standard normal distribution up to 1, a single value is a line without width, so less than 1 and at most 1 have the same probability, 0.841." style="width: 100%;" /><figcaption>Left and middle: a Poisson distribution with a mean of 3. Right: the standard normal distribution.</figcaption></figure>
+
+```{r}
+#| include: false
+library(visualize)
+```
+
+## Counts: every value has its own bar
+
+Say you get 3 emails an hour on average. How likely are at most 3 in the next
+hour? The statistic counts, unless you say otherwise:
+
+```{r}
+#| fig-alt: "The Poisson distribution with a mean of 3. The bars from 0 to 3 are filled, with a solid dot at 3 on the number line. The probability is 0.647."
+visualize.pois(stat = 3, lambda = 3)
+```
+
+`strict = TRUE` leaves it out. The dot on the number line is now open, and the bar
+at 3 is gray:
+
+```{r}
+#| fig-alt: "The same distribution. The bars from 0 to 2 are filled, with an open dot at 3 on the number line. The probability is 0.423."
+visualize.pois(stat = 3, lambda = 3, strict = TRUE)
+```
+
+The answers differ by the height of the bar at 3, which is
+`dpois(3, lambda = 3)`, or 0.224.
+
+## From words to code
+
+Exercises often use words instead of symbols. This is what they mean:
+
+| Words | Symbols | Arguments |
+|:---------------------|:-----------|:-----------------------------------------------|
+| at most 3, no more than 3 | X ≤ 3 | `stat = 3` |
+| less than 3, fewer than 3 | X < 3 | `stat = 3, strict = TRUE` |
+| at least 3, 3 or more | X ≥ 3 | `stat = 3, section = "upper"` |
+| more than 3 | X > 3 | `stat = 3, section = "upper", strict = TRUE` |
+| 2 to 5 | 2 ≤ X ≤ 5 | `stat = c(2, 5), section = "bounded"` |
+| more than 2 and at most 5 | 2 < X ≤ 5 | `stat = c(2, 5), section = "bounded", strict = c(TRUE, FALSE)` |
+| exactly 3 | X = 3 | `stat = c(3, 3), section = "bounded"` |
+
+With two statistics, `strict` can have two values: the first is for the lower end,
+the second for the upper end.
+
+## A trap in the upper tail
+
+How likely are at least 8 heads in 12 flips of a coin? With R's own function, this
+looks right, but it is not:
+
+```{r}
+pbinom(8, size = 12, prob = 0.5, lower.tail = FALSE)
+```
+
+R leaves the 8 out of the upper tail, so this is the probability of *more than* 8
+heads. The graph makes it easy to see:
+
+```{r}
+#| fig-alt: "The binomial distribution with 12 trials and a success probability of 0.5. The bars from 9 to 12 are filled, with an open dot at 8. The probability is 0.073."
+visualize.binom(stat = 8, size = 12, prob = 0.5, section = "upper", strict = TRUE)
+```
+
+"At least 8" means that 8 counts, and the answer is more than twice as large:
+
+```{r}
+#| fig-alt: "The same distribution. The bars from 8 to 12 are filled, with a solid dot at 8. The probability is 0.194."
+visualize.binom(stat = 8, size = 12, prob = 0.5, section = "upper")
+```
+
+To get this number from R's own function, start one lower:
+`pbinom(7, size = 12, prob = 0.5, lower.tail = FALSE)`.
+
+## Measurements: only the area counts
+
+A measurement, such as a height or a waiting time, can be any number on a scale.
+Its probability is an area under the curve. A single value is a line without
+width, so it has no area, and it makes no difference whether it counts.
+
+That is why `visualize.norm()` and the other functions for measurements do not have
+the argument `strict`.

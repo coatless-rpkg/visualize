@@ -1,0 +1,6 @@
+{
+  "name": "visualize",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#13294B",
+  "background_color": "#FFFFFF"
+}

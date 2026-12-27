@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="A map of how distributions lead to each other. The hypergeometric distribution becomes binomial when there is much more to draw from. The binomial distribution becomes Poisson with many trials and a small p, and normal with many trials. The Poisson distribution becomes normal when its mean is large. Student's t becomes normal with many degrees of freedom. Squares of standard normal values add up to chi-squared, and a ratio of two of those leads to F. Several geometric counts add up to a negative binomial one. Several exponential times add up to a gamma time, and many of them to a nearly normal one.">
+<rect x="18" y="8" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M52.9 56V56H58.7V56ZM60.5 56V55.7H66.3V56ZM68.1 56V52.2H73.9V56ZM75.7 56V38.4H81.5V56ZM83.3 56V19H89.1V56ZM90.9 56V19H96.7V56ZM98.5 56V38.4H104.3V56ZM106.1 56V52.2H111.9V56ZM113.7 56V55.7H119.5V56ZM121.3 56V56H127.1V56Z" fill="#3577C4"/>
+<path d="M46 56H134" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="90" y="79" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Hypergeometric</text>
+<rect x="308" y="8" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M342.8 56V47.8H348.1V56ZM349.7 56V31.3H355V56ZM356.6 56V19H361.9V56ZM363.6 56V19H368.8V56ZM370.5 56V28.3H375.7V56ZM377.4 56V39.4H382.6V56ZM384.3 56V47.7H389.5V56ZM391.2 56V52.4H396.4V56ZM398.1 56V54.7H403.4V56ZM405 56V55.6H410.3V56ZM411.9 56V55.9H417.2V56Z" fill="#3577C4"/>
+<path d="M336 56H424" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="380" y="79" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Poisson</text>
+<rect x="598" y="8" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M632 55.8L642.1 55.4L645.5 55L648.3 54.6L650.8 53.9L652.8 53.1L654.7 52L656.3 50.6L657.6 49.2L658.8 47.5L660.9 43.4L663.1 37.3L667.6 22.5L668.8 19.9L669.4 19.2L670 19L670.6 19.2L671.2 19.9L672.4 22.5L676.9 37.3L679.1 43.4L681.2 47.5L682.4 49.2L683.7 50.6L685.3 52L687.2 53.1L689.2 53.9L691.7 54.6L694.5 55L697.9 55.4L708 55.8" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M626 56H714" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="670" y="79" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Student's t</text>
+<rect x="18" y="164" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M52.7 212V212H57.1V212ZM58.5 212V211.5H63V212ZM64.4 212V209.4H68.8V212ZM70.2 212V203.2H74.7V212ZM76.1 212V192.2H80.5V212ZM81.9 212V180.3H86.4V212ZM87.8 212V175H92.2V212ZM93.6 212V180.3H98.1V212ZM99.5 212V192.2H103.9V212ZM105.3 212V203.2H109.8V212ZM111.2 212V209.4H115.6V212ZM117 212V211.5H121.5V212ZM122.9 212V212H127.3V212Z" fill="#3577C4"/>
+<path d="M46 212H134" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="90" y="235" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Binomial</text>
+<rect x="308" y="164" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M342 211.8L347.1 211.4L351.1 210.4L352.8 209.7L354.5 208.7L356.2 207.5L357.8 206.2L360.4 203.2L363.3 199L365.8 194.6L371.5 183.8L374.3 179.3L375.8 177.3L377.2 176.1L378.7 175.2L380 175L381.3 175.2L382.8 176.1L384.2 177.3L385.7 179.3L388.5 183.8L394.2 194.6L396.7 199L399.6 203.2L402.2 206.2L403.8 207.5L405.5 208.7L407.2 209.7L408.9 210.4L412.9 211.4L418 211.8" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M336 212H424" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="380" y="235" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Normal</text>
+<rect x="598" y="164" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M632 212L633.5 195.8L634.4 189L635.3 183.8L636.4 179.8L637.4 177.1L638.5 175.5L639.1 175.1L639.8 175L640.6 175.2L641.5 175.8L643.4 178L645.3 180.9L651.9 192.1L654.2 195.6L656.5 198.5L658.8 201L661.1 203.1L663.5 205L666.2 206.6L669.2 208L672.7 209.2L676.5 210.1L680.8 210.8L685.6 211.3L691.3 211.6L708 211.9" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M626 212H714" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="670" y="235" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Chi-squared</text>
+<rect x="18" y="320" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M52.8 368V343.3H57.6V368ZM59.1 368V331H63.9V368ZM65.4 368V331H70.2V368ZM71.8 368V337.2H76.6V368ZM78.1 368V344.9H82.9V368ZM84.4 368V351.8H89.2V368ZM90.8 368V357.2H95.6V368ZM97.1 368V361.1H101.9V368ZM103.4 368V363.7H108.2V368ZM109.8 368V365.4H114.6V368ZM116.1 368V366.4H120.9V368ZM122.4 368V367.1H127.2V368Z" fill="#3577C4"/>
+<path d="M46 368H134" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="90" y="391" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Negative binomial</text>
+<rect x="308" y="320" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M342 368L342.4 367.8L342.8 367.1L343.7 364.2L347.7 345.4L349.8 337.5L351 334.5L352.2 332.6L353.4 331.4L354 331.1L354.7 331L355.6 331.2L356.6 331.9L357.8 332.9L359 334.5L361.2 337.8L367.8 348.9L370 352.1L372.2 355L374.3 357.3L376.4 359.3L378.7 361.1L380.9 362.5L383.8 364L386.8 365.2L390.3 366.1L394.1 366.8L398.2 367.3L403.4 367.6L418 367.9" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M336 368H424" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="380" y="391" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Gamma</text>
+<rect x="598" y="320" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M632 368L632.4 365.6L634.7 346.9L636 338.8L636.9 335.2L637.8 332.9L638.7 331.5L639.3 331.1L639.8 331L640.5 331.1L641.1 331.6L642.8 333.5L650.5 346.5L652.7 349.8L654.9 352.7L657.2 355.1L659.6 357.4L662.3 359.4L665 361L668.3 362.6L671.9 363.8L675.9 364.9L680.6 365.8L685.9 366.4L691.9 366.9L708 367.6" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M626 368H714" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="670" y="391" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">F</text>
+<rect x="18" y="476" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M52.9 524V487H58.7V524ZM60.5 524V500H66.3V524ZM68.1 524V508.4H73.9V524ZM75.7 524V513.8H81.5V524ZM83.3 524V517.4H89.1V524ZM90.9 524V519.7H96.7V524ZM98.5 524V521.2H104.3V524ZM106.1 524V522.2H111.9V524ZM113.7 524V522.8H119.5V524ZM121.3 524V523.2H127.1V524Z" fill="#3577C4"/>
+<path d="M46 524H134" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="90" y="547" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Geometric</text>
+<rect x="308" y="476" width="144" height="84" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M342 524L342 487L344.5 492.6L347 497.4L349.8 501.8L352.7 505.7L355.7 509L359.1 512L362.6 514.5L366.5 516.6L370.4 518.3L375 519.8L379.9 520.9L385.6 521.9L391.8 522.6L398.9 523.1L417.9 523.7" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M336 524H424" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="380" y="547" fill="#E8EBF0" font-size="13.5" font-weight="600" text-anchor="middle">Exponential</text>
+<path d="M90 93L90 151" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M90 161L85 151L95 151Z" fill="#75818F"/>
+<text x="102" y="124" fill="#B1BAC7" font-size="12.5">much more to</text>
+<text x="102" y="140" fill="#B1BAC7" font-size="12.5">draw from</text>
+<path d="M380 93L380 151" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M380 161L375 151L385 151Z" fill="#75818F"/>
+<text x="392" y="132" fill="#B1BAC7" font-size="12.5">large mean</text>
+<path d="M670 249L670 307" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M670 317L665 307L675 307Z" fill="#75818F"/>
+<text x="682" y="288" fill="#B1BAC7" font-size="12.5">ratio of two</text>
+<path d="M90 475L90 417" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M90 407L95 417L85 417Z" fill="#75818F"/>
+<text x="102" y="444" fill="#B1BAC7" font-size="12.5">add up several</text>
+<path d="M380 475L380 417" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M380 407L385 417L375 417Z" fill="#75818F"/>
+<text x="392" y="444" fill="#B1BAC7" font-size="12.5">add up several</text>
+<path d="M380 319L380 261" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M380 251L385 261L375 261Z" fill="#75818F"/>
+<text x="392" y="288" fill="#B1BAC7" font-size="12.5">add up many</text>
+<path d="M163 178L297.6 89.5" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M306 84L300.4 93.7L294.9 85.3Z" fill="#75818F"/>
+<text x="252" y="146" fill="#B1BAC7" font-size="12.5">many trials,</text>
+<text x="252" y="162" fill="#B1BAC7" font-size="12.5">small p</text>
+<path d="M163 206L296 206" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M306 206L296 211L296 201Z" fill="#75818F"/>
+<text x="200" y="197" fill="#B1BAC7" font-size="12.5">many trials</text>
+<path d="M597 78L462.4 166.5" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M454 172L459.6 162.3L465.1 170.7Z" fill="#75818F"/>
+<text x="543" y="140" fill="#B1BAC7" font-size="12.5">many degrees</text>
+<text x="543" y="156" fill="#B1BAC7" font-size="12.5">of freedom</text>
+<path d="M453 206L586 206" fill="none" stroke="#75818F" stroke-width="1.75"/>
+<path d="M596 206L586 211L586 201Z" fill="#75818F"/>
+<text x="480" y="181" fill="#B1BAC7" font-size="12.5">standardize,</text>
+<text x="480" y="197" fill="#B1BAC7" font-size="12.5">add up squares</text>
+<text x="598" y="500" fill="#B1BAC7" font-size="13">Bars: a count.</text>
+<text x="598" y="519" fill="#B1BAC7" font-size="13">Curve: a measurement</text>
+<text x="598" y="538" fill="#B1BAC7" font-size="13">or a test statistic.</text>
+</svg>

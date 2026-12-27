@@ -1,0 +1,294 @@
+<!--
+  Dark theme for the vignettes on CRAN and in vignette(), the same as in
+  shinyelectron. The light theme keeps the colors of the vignette style sheet.
+  Auto follows the system setting with CSS alone. The script adds an Auto /
+  Light / Dark control and records a choice as data-theme on <html>. The site
+  drops the style block and has its own light switch, so the script does nothing
+  there. Graphs from R code are drawn for a white page. In the dark theme, a
+  filter swaps light and dark but keeps their colors.
+-->
+<style>
+/* Light values repeat the vignette stylesheet so light pages look the same. */
+:root {
+  color-scheme: light;
+  --vz-bg: #ffffff;
+  --vz-fg: CanvasText;
+  --vz-link: #1D58A7;
+  --vz-link-hover: #13294B;
+  --vz-link-visited: #6B3FA0;
+  --vz-link-visited-hover: #4A2873;
+  --vz-code-bg: #F5F6F8;
+  --vz-code-fg: #1F2937;
+  --vz-rule: #f7f7f7;
+  --vz-rule-strong: #cccccc;
+  --vz-hr: #777777;
+  --vz-table-border: #dddddd;
+  --vz-cell-border: currentColor;
+  --vz-stripe: #f7f7f7;
+  --vz-quote-bg: #f6f6f6;
+  --vz-btn-bg: #ffffff;
+  --vz-btn-hover: #EEF2F8;
+  --vz-btn-border: #64748b;
+  --vz-accent: #13294B;
+  --vz-accent-fg: #ffffff;
+  --vz-focus: #1D58A7;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --vz-bg: #212529;
+    --vz-fg: #DEE2E6;
+    --vz-link: #8FBCF5;
+    --vz-link-hover: #BBD6F9;
+    --vz-link-visited: #C9B3F0;
+    --vz-link-visited-hover: #DFD0F8;
+    --vz-code-bg: #2B3036;
+    --vz-code-fg: #DEE2E6;
+    --vz-rule: #343A40;
+    --vz-rule-strong: #495057;
+    --vz-hr: #495057;
+    --vz-table-border: #495057;
+    --vz-cell-border: #495057;
+    --vz-stripe: #2B3036;
+    --vz-quote-bg: #2B3036;
+    --vz-btn-bg: #2B3036;
+    --vz-btn-hover: #3A4149;
+    --vz-btn-border: #6C757D;
+    --vz-accent: #8FBCF5;
+    --vz-accent-fg: #13294B;
+    --vz-focus: #BBD6F9;
+  }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+  :root:not([data-theme="light"]) .only-dark { display: inline; }
+  :root:not([data-theme="light"]) .cell-output-display img { filter: invert(0.88) hue-rotate(180deg) saturate(1.5) contrast(1.05); }
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --vz-bg: #212529;
+    --vz-fg: #DEE2E6;
+    --vz-link: #8FBCF5;
+    --vz-link-hover: #BBD6F9;
+    --vz-link-visited: #C9B3F0;
+    --vz-link-visited-hover: #DFD0F8;
+    --vz-code-bg: #2B3036;
+    --vz-code-fg: #DEE2E6;
+    --vz-rule: #343A40;
+    --vz-rule-strong: #495057;
+    --vz-hr: #495057;
+    --vz-table-border: #495057;
+    --vz-cell-border: #495057;
+    --vz-stripe: #2B3036;
+    --vz-quote-bg: #2B3036;
+    --vz-btn-bg: #2B3036;
+    --vz-btn-hover: #3A4149;
+    --vz-btn-border: #6C757D;
+    --vz-accent: #8FBCF5;
+    --vz-accent-fg: #13294B;
+    --vz-focus: #BBD6F9;
+  }
+  :root[data-theme="dark"] .only-light { display: none; }
+  :root[data-theme="dark"] .only-dark { display: inline; }
+  :root[data-theme="dark"] .cell-output-display img { filter: invert(0.88) hue-rotate(180deg) saturate(1.5) contrast(1.05); }
+}
+
+/* Light by default, including in print. */
+:root .only-dark { display: none; }
+
+/* The :root prefix outranks the vignette stylesheet loaded after this one. */
+:root,
+:root body {
+  background-color: var(--vz-bg);
+  color: var(--vz-fg);
+}
+:root h2, :root h3, :root h4 { border-bottom-color: var(--vz-rule); }
+:root h5, :root h6 { border-bottom-color: var(--vz-rule-strong); }
+:root a { color: var(--vz-link); }
+:root a:hover { color: var(--vz-link-hover); }
+:root a:visited { color: var(--vz-link-visited); }
+:root a:visited:hover { color: var(--vz-link-visited-hover); }
+:root pre,
+:root code,
+:root pre:not([class]) {
+  background-color: var(--vz-code-bg);
+  color: var(--vz-code-fg);
+}
+:root table { border-color: var(--vz-table-border); }
+:root table th,
+:root table td { border-color: var(--vz-cell-border); }
+:root table thead,
+:root table tr.even { background-color: var(--vz-stripe); }
+:root blockquote { background-color: var(--vz-quote-bg); }
+:root hr { border-top-color: var(--vz-hr); }
+:root img {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+}
+:root .cell-output-display img { border-radius: 8px; }
+:root figure { margin: 1.5em 0; }
+:root figcaption { font-size: 0.9em; opacity: 0.8; }
+/* On a phone, figures and tables keep a readable size and scroll sideways. */
+@media screen and (max-width: 600px) {
+  :root figure, :root table { overflow-x: auto; }
+  :root figure > img { min-width: 600px; }
+  :root figcaption { position: sticky; left: 0; }
+  :root table { display: block; }
+  :root td { min-width: 8.5rem; }
+}
+
+/* Theme control. The script sets vz-has-control on <html> before the body
+   is parsed, so the space is there at first paint and nothing moves when the
+   control appears. */
+@media screen {
+  :root.vz-has-control body {
+    position: relative;
+    padding-top: 40px;
+  }
+}
+.vz-theme-bar {
+  position: absolute;
+  top: 0;
+  right: 2em; /* the body's side padding */
+}
+.vz-theme { display: inline-flex; }
+.vz-theme button {
+  margin: 0;
+  min-height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--vz-fg);
+  background-color: var(--vz-btn-bg);
+  border: 1px solid var(--vz-btn-border);
+  border-radius: 0;
+  cursor: pointer;
+}
+.vz-theme button + button { margin-left: -1px; }
+.vz-theme button:first-child { border-radius: 6px 0 0 6px; }
+.vz-theme button:last-child { border-radius: 0 6px 6px 0; }
+.vz-theme button:hover { background-color: var(--vz-btn-hover); }
+.vz-theme button[aria-pressed="true"] {
+  position: relative;
+  color: var(--vz-accent-fg);
+  background-color: var(--vz-accent);
+  border-color: var(--vz-accent);
+}
+.vz-theme button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--vz-focus);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .vz-theme button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+}
+@media print {
+  .vz-theme-bar { display: none; }
+}
+</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = "visualize-vignette-theme";
+  var LABELS = { auto: "Auto", light: "Light", dark: "Dark" };
+
+  // pkgdown pages keep this script but have their own light switch.
+  function onSite() {
+    return root.hasAttribute("data-bs-theme") ||
+      document.querySelector(
+        'link[href*="bootstrap"], script[src*="bootstrap"], ' +
+        'script[src$="lightswitch.js"], script[src$="pkgdown.js"], .navbar'
+      ) !== null;
+  }
+  if (onSite()) return;
+
+  // localStorage is kept per site. vignette() serves pages on a new port in
+  // each R session, so there a choice lasts for the session and Auto applies
+  // in the next one.
+  function load() {
+    try {
+      var value = window.localStorage.getItem(KEY);
+      return value === "light" || value === "dark" ? value : "auto";
+    } catch (e) {
+      return "auto";
+    }
+  }
+  function save(value) {
+    try {
+      if (value === "auto") window.localStorage.removeItem(KEY);
+      else window.localStorage.setItem(KEY, value);
+    } catch (e) {}
+  }
+  function apply(value) {
+    if (value === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", value);
+  }
+
+  var current = load();
+  apply(current);
+  root.classList.add("vz-has-control");
+
+  function build() {
+    if (onSite() || !document.body) {
+      root.removeAttribute("data-theme");
+      root.classList.remove("vz-has-control");
+      return;
+    }
+    var bar = document.createElement("div");
+    bar.className = "vz-theme-bar";
+    var group = document.createElement("div");
+    group.className = "vz-theme";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Color theme");
+    var buttons = [];
+    function sync() {
+      for (var i = 0; i < buttons.length; i++) {
+        var pressed = buttons[i].getAttribute("data-choice") === current;
+        buttons[i].setAttribute("aria-pressed", pressed ? "true" : "false");
+      }
+    }
+    ["auto", "light", "dark"].forEach(function (choice) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = LABELS[choice];
+      button.setAttribute("data-choice", choice);
+      if (choice === "auto") button.title = "Match the system setting";
+      button.addEventListener("click", function () {
+        current = choice;
+        save(choice);
+        apply(choice);
+        sync();
+      });
+      buttons.push(button);
+      group.appendChild(button);
+    });
+    sync();
+    bar.appendChild(group);
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    window.addEventListener("storage", function (event) {
+      if (event.key !== KEY && event.key !== null) return;
+      current = load();
+      apply(current);
+      sync();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", build);
+  } else {
+    build();
+  }
+})();
+</script>

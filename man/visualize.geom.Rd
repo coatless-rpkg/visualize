@@ -4,42 +4,61 @@
 \alias{visualize.geom}
 \title{Visualize Geometric Distribution}
 \usage{
-visualize.geom(stat = 1, prob = 0.3, section = "lower", strict = FALSE)
+visualize.geom(
+  stat = 1,
+  prob = 0.3,
+  section = "lower",
+  strict = FALSE,
+  fill = NULL,
+  outline = NULL,
+  engine = NULL
+)
 }
 \arguments{
-\item{stat}{a statistic to obtain the probability from. When using the
-"bounded" condition, you must supply the parameter as \code{stat = c(lower_bound, upper_bound)}. Otherwise, a simple \code{stat = desired_point} will suffice.}
+\item{stat}{The statistic that marks the edge of the region. Bounded and
+two-tailed regions need two, as in \code{stat = c(-1.96, 1.96)}.}
 
-\item{prob}{probability of picking object.}
+\item{prob}{Probability of success in each trial.}
 
-\item{section}{Select how you want the statistic(s) evaluated via
-\verb{section=} either \code{"lower"},\code{"bounded"}, \code{"upper"},
-or\code{"tails"}.}
+\item{section}{Which region to highlight: \code{"lower"} for everything up to
+\code{stat}, \code{"upper"} for everything from \code{stat} on, \code{"bounded"} for the
+values between two statistics, or \code{"tails"} for the values outside them.}
 
-\item{strict}{Determines whether the probability will be generated as a
-strict (<, >) or equal to (<=, >=) inequality. \verb{strict=} requires
-either values = 0 or =FALSE for equal to OR values =1 or =TRUE for strict.
-For bounded condition use: \code{strict=c(0,1)} or
-\code{strict=c(FALSE,TRUE)}.}
+\item{strict}{Whether to leave out the statistic itself. \code{FALSE} or \code{0}
+draws \code{<=} and \code{>=}, \code{TRUE} or \code{1} draws \code{<} and \code{>}.
+Give two values to treat each side of a bounded or two-tailed region on
+its own, as in \code{strict = c(TRUE, FALSE)}. Only discrete distributions use
+this, because a single value has no probability in a continuous one.}
+
+\item{fill}{Color of the highlighted region.}
+
+\item{outline}{Color of its outline and of the marks below the axis.}
+
+\item{engine}{How to draw. \code{"base"} uses base graphics. \code{"ggplot2"} returns
+a ggplot that you can add to, and needs the ggplot2 package. \code{"none"}
+returns the numbers without drawing.}
+}
+\value{
+With base graphics, a result that holds the probability, the mean,
+the variance and the plotted data, returned invisibly. See
+\link{visualize-result}. With \code{engine = "ggplot2"}, a ggplot.
 }
 \description{
-Generates a plot of the Geometric distribution with user specified
-parameters.
+Draws the geometric distribution, which counts the failures before the first
+success. A region is highlighted and its probability reported.
 }
 \examples{
-
 # Evaluates lower tail.
-visualize.geom(stat = 1, prob = 0.5, section = "lower", strict = FALSE) 
+visualize.geom(stat = 1, prob = 0.5, section = "lower", strict = FALSE)
 
 # Evaluates bounded region.
-visualize.geom(stat = c(1,3), prob = 0.35, section = "bounded", strict = c(0,1))
+visualize.geom(stat = c(1, 3), prob = 0.35, section = "bounded", strict = c(0, 1))
 
 # Evaluates upper tail.
 visualize.geom(stat = 1, prob = 0.5, section = "upper", strict = 1)
-
 }
 \seealso{
-\code{\link[=visualize.it]{visualize.it()}} , \code{\link[=dgeom]{dgeom()}}.
+\code{\link[=visualize.it]{visualize.it()}}, \code{\link[=dgeom]{dgeom()}}.
 }
 \author{
 James Balamuta

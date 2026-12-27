@@ -4,36 +4,51 @@
 \alias{visualize.chisq}
 \title{Visualize Chi-squared Distribution}
 \usage{
-visualize.chisq(stat = 1, df = 3, section = "lower")
+visualize.chisq(
+  stat = 1,
+  df = 3,
+  section = "lower",
+  fill = NULL,
+  outline = NULL,
+  engine = NULL
+)
 }
 \arguments{
-\item{stat}{a statistic to obtain the probability from. When using the
-"bounded" condition, you must supply the parameter as \code{stat = c(lower_bound, upper_bound)}. Otherwise, a simple \code{stat = desired_point} will suffice.}
+\item{stat}{The statistic that marks the edge of the region. Bounded and
+two-tailed regions need two, as in \code{stat = c(-1.96, 1.96)}.}
 
-\item{df}{degrees of freedom of Chi-squared distribution.}
+\item{df}{Degrees of freedom. Must be greater than 0.}
 
-\item{section}{Select how you want the statistic(s) evaluated via
-\verb{section=} either \code{"lower"},\code{"bounded"}, \code{"upper"},
-or\code{"tails"}.}
+\item{section}{Which region to highlight: \code{"lower"} for everything up to
+\code{stat}, \code{"upper"} for everything from \code{stat} on, \code{"bounded"} for the
+values between two statistics, or \code{"tails"} for the values outside them.}
+
+\item{fill}{Color of the highlighted region.}
+
+\item{outline}{Color of its outline and of the marks below the axis.}
+
+\item{engine}{How to draw. \code{"base"} uses base graphics. \code{"ggplot2"} returns
+a ggplot that you can add to, and needs the ggplot2 package. \code{"none"}
+returns the numbers without drawing.}
 }
 \value{
-Returns a plot of the distribution according to the conditions
-supplied.
+With base graphics, a result that holds the probability, the mean,
+the variance and the plotted data, returned invisibly. See
+\link{visualize-result}. With \code{engine = "ggplot2"}, a ggplot.
 }
 \description{
-Generates a plot of the Chi-squared distribution with user specified
-parameters.
+Draws the chi-squared distribution. A region is highlighted and its
+probability reported.
 }
 \examples{
-
 # Evaluates lower tail.
 visualize.chisq(stat = 1, df = 3, section = "lower")
+
 # Evaluates bounded region.
-visualize.chisq(stat = c(1,2), df = 6, section = "bounded")
+visualize.chisq(stat = c(1, 2), df = 6, section = "bounded")
+
 # Evaluates upper tail.
 visualize.chisq(stat = 1, df = 3, section = "upper")
-
-
 }
 \seealso{
 \code{\link[=visualize.it]{visualize.it()}}, \code{\link[=dchisq]{dchisq()}}.

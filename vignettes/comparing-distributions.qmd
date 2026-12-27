@@ -1,0 +1,102 @@
+---
+title: "Comparing distributions"
+vignette: >
+  %\VignetteIndexEntry{Comparing distributions}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    include-in-header: vignette-theme.html
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 7
+    fig.height: 4.8
+---
+
+`visualize.compare()` draws up to six distributions on one graph.
+
+```{r}
+#| fig-alt: "Three normal distributions on one graph: mean 0 and standard deviation 1, mean 0 and standard deviation 2, and mean 3 and standard deviation 1."
+library(visualize)
+visualize.compare(
+  distribution("norm", mu = 0, sd = 1),
+  distribution("norm", mu = 0, sd = 2),
+  distribution("norm", mu = 3, sd = 1)
+)
+```
+
+`distribution()` takes the name that R uses, such as `"norm"`, `"binom"` or `"t"`, and
+the arguments of the matching function, `visualize.norm()` in this case. What you
+leave out keeps its default, so `distribution("norm")` is the standard normal
+distribution.
+
+## Ask all of them the same question
+
+With a statistic, the graph also compares the probabilities. How likely is a t
+statistic of at least 2, if there is nothing to find?
+
+```{r}
+#| fig-alt: "Student's t distribution with 2 and with 10 degrees of freedom, and the standard normal distribution. The areas from 2 on are filled. Their probabilities are 0.0918, 0.0367 and 0.0228."
+visualize.compare(
+  distribution("t", df = 2),
+  distribution("t", df = 10),
+  distribution("norm"),
+  stat = 2, section = "upper"
+)
+```
+
+With 2 degrees of freedom, it happens about four times as often as the normal
+distribution suggests. This is why small samples call for the t distribution.
+
+The numbers are returned as a table:
+
+```{r}
+result <- visualize.compare(
+  distribution("t", df = 2), distribution("t", df = 10), distribution("norm"),
+  stat = 2, section = "upper", engine = "none"
+)
+result$summary
+```
+
+## How distributions lead to each other
+
+<figure><img class="only-light" src="../man/figures/families.svg" alt="A map of how distributions lead to each other. The hypergeometric distribution becomes binomial when there is much more to draw from. The binomial distribution becomes Poisson with many trials and a small p, and normal with many trials. The Poisson distribution becomes normal when its mean is large. Student's t becomes normal with many degrees of freedom. Squares of standard normal values add up to chi-squared, and a ratio of two of those leads to F. Several geometric counts add up to a negative binomial one. Several exponential times add up to a gamma time, and many of them to a nearly normal one." style="width: 100%;" /><img class="only-dark" src="../man/figures/families-dark.svg" alt="A map of how distributions lead to each other. The hypergeometric distribution becomes binomial when there is much more to draw from. The binomial distribution becomes Poisson with many trials and a small p, and normal with many trials. The Poisson distribution becomes normal when its mean is large. Student's t becomes normal with many degrees of freedom. Squares of standard normal values add up to chi-squared, and a ratio of two of those leads to F. Several geometric counts add up to a negative binomial one. Several exponential times add up to a gamma time, and many of them to a nearly normal one." style="width: 100%;" /><figcaption>An arrow leads to the distribution that you get, or come close to.</figcaption></figure>
+
+Any arrow can be checked with a graph. Take the one from binomial to Poisson: with
+100 trials that rarely succeed, the two are hard to tell apart.
+
+```{r}
+#| fig-alt: "The binomial distribution with 100 trials and a success probability of 0.03 and the Poisson distribution with a mean of 3, both with bars. The bars from 6 on are filled. The probabilities are 0.0808 and 0.0839."
+visualize.compare(
+  distribution("binom", size = 100, prob = 0.03),
+  distribution("pois", lambda = 3),
+  stat = 6, section = "upper"
+)
+```
+
+## A curve in place of bars
+
+The normal distribution often takes the place of the binomial one. How likely are at
+most 12 heads in 20 flips of a coin?
+
+```{r}
+#| fig-alt: "The bars of the binomial distribution with 20 trials and a success probability of 0.5, and the curve of the normal distribution with mean 10 and standard deviation 2.236. The region up to 12 is filled. The probabilities are 0.868 and 0.814."
+heads <- distribution("binom", size = 20, prob = 0.5)
+bell <- distribution("norm", mu = 10, sd = sqrt(5))
+visualize.compare(heads, bell, stat = 12)
+```
+
+The shapes agree, but the probabilities do not. The reason is the width of the bars.
+The bar at 12 reaches from 11.5 to 12.5, but the area under the curve ends at 12.
+
+<figure><img class="only-light" src="../man/figures/continuity-correction.svg" alt="Two graphs of the same bars of a binomial distribution with 20 trials, with a normal curve over them. Left: the area under the curve ends at 12, in the middle of the bar at 12, so half of that bar is missing. The curve gives 0.814, but the bars add up to 0.868. Right: the area ends at 12.5, where the bar ends. The curve gives 0.868, the same as the bars." style="width: 100%;" /><img class="only-dark" src="../man/figures/continuity-correction-dark.svg" alt="Two graphs of the same bars of a binomial distribution with 20 trials, with a normal curve over them. Left: the area under the curve ends at 12, in the middle of the bar at 12, so half of that bar is missing. The curve gives 0.814, but the bars add up to 0.868. Right: the area ends at 12.5, where the bar ends. The curve gives 0.868, the same as the bars." style="width: 100%;" /><figcaption>The bars belong to the binomial distribution, the curve to the normal one.</figcaption></figure>
+
+So the curve has to go on until 12.5. This is called a continuity correction. The
+bars do not change, because there is no count between 12 and 12.5.
+
+```{r}
+#| fig-alt: "The same graph with the statistic at 12.5. The probabilities are 0.868 and 0.868."
+visualize.compare(heads, bell, stat = 12.5)
+```

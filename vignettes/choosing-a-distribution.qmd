@@ -1,0 +1,100 @@
+---
+title: "Choosing a distribution"
+vignette: >
+  %\VignetteIndexEntry{Choosing a distribution}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    include-in-header: vignette-theme.html
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 7
+    fig.height: 4.3
+---
+
+Start with what you look at. Is it a count, a measurement, or a statistic that a
+test computed for you?
+
+<figure><img class="only-light" src="../man/figures/choosing.svg" alt="A guide to all 17 distributions, by what you look at. A count, drawn with bars: binomial for successes in n trials, hypergeometric for draws without replacement, geometric for failures before a success, negative binomial for failures before r successes, Poisson for events in a period. A measurement, drawn with a curve: normal for sums and averages, uniform when all values are equally likely, exponential for the time until the next event, gamma for the time until several events, beta for a share between 0 and 1, log-normal for products such as incomes, logistic like the normal one but with longer tails, Cauchy for tails too long for a mean. A test statistic: Student's t for means with unknown spread, chi-squared for variances and count tables, F for ratios of variances, Wilcoxon for the ranks of two groups." style="width: 100%;" /><img class="only-dark" src="../man/figures/choosing-dark.svg" alt="A guide to all 17 distributions, by what you look at. A count, drawn with bars: binomial for successes in n trials, hypergeometric for draws without replacement, geometric for failures before a success, negative binomial for failures before r successes, Poisson for events in a period. A measurement, drawn with a curve: normal for sums and averages, uniform when all values are equally likely, exponential for the time until the next event, gamma for the time until several events, beta for a share between 0 and 1, log-normal for products such as incomes, logistic like the normal one but with longer tails, Cauchy for tails too long for a mean. A test statistic: Student's t for means with unknown spread, chi-squared for variances and count tables, F for ratios of variances, Wilcoxon for the ranks of two groups." style="width: 100%;" /><figcaption>The 17 distributions in visualize. The tables below list them, too.</figcaption></figure>
+
+```{r}
+#| include: false
+library(visualize)
+```
+
+## Counts
+
+| Distribution | What it counts | Function |
+|:------------------|:-------------------------------------------|:------------------|
+| Binomial | successes in a fixed number of trials | `visualize.binom()` |
+| Hypergeometric | successes in draws without replacement | `visualize.hyper()` |
+| Geometric | failures before the first success | `visualize.geom()` |
+| Negative binomial | failures before a given number of successes | `visualize.nbinom()` |
+| Poisson | events in a period of time or an area | `visualize.pois()` |
+
+**Example.** A quiz has 20 questions with 4 answers each, and you guess every one
+of them. A question is a trial, and a guess is right with a probability of 1/4. How
+likely do you get at least 10 right?
+
+```{r}
+#| fig-alt: "The binomial distribution with 20 trials and a success probability of 0.25. The bars from 10 on are filled, and their probability is 0.0139."
+visualize.binom(stat = 10, size = 20, prob = 1/4, section = "upper")
+```
+
+## Measurements
+
+| Distribution | What it describes | Function |
+|:------------------|:-------------------------------------------|:------------------|
+| Normal | sums and averages of many small effects | `visualize.norm()` |
+| Uniform | a range in which all values are equally likely | `visualize.unif()` |
+| Exponential | the time until the next event | `visualize.exp()` |
+| Gamma | the time until several events | `visualize.gamma()` |
+| Beta | a share or a probability, between 0 and 1 | `visualize.beta()` |
+| Log-normal | products of many small effects, such as incomes | `visualize.lnorm()` |
+| Logistic | a shape like the normal one, with longer tails | `visualize.logis()` |
+| Cauchy | tails so long that there is no mean | `visualize.cauchy()` |
+
+**Example.** Buses arrive at random, one every 10 minutes on average. How likely
+do you wait for more than 15 minutes?
+
+```{r}
+#| fig-alt: "The exponential distribution with a rate of 0.1. The area from 15 on is filled, and its probability is 0.223."
+visualize.exp(stat = 15, theta = 1/10, section = "upper")
+```
+
+## Test statistics
+
+| Distribution | Which tests use it | Function |
+|:------------------|:-------------------------------------------|:------------------|
+| Student's t | means, when the spread is estimated from the data | `visualize.t()` |
+| Chi-squared | variances, and tables of counts | `visualize.chisq()` |
+| F | ratios of variances, as in an analysis of variance | `visualize.f()` |
+| Wilcoxon rank sum | ranks of two groups | `visualize.wilcox()` |
+
+**Example.** You roll a die 60 times and compare the counts of the 6 faces to those
+of a fair die. The statistic is 11.2, with 5 degrees of freedom. How often would a
+fair die be off by at least this much?
+
+```{r}
+#| fig-alt: "The chi-squared distribution with 5 degrees of freedom. The area from 11.2 on is filled, and its probability is 0.0476."
+visualize.chisq(stat = 11.2, df = 5, section = "upper")
+```
+
+## Check the parameters
+
+Books do not agree on the parameters of some distributions. visualize follows R:
+
+- `visualize.geom()` and `visualize.nbinom()` count the *failures*. If the first
+  success comes in trial 5, that is `stat = 4`.
+- `theta` in `visualize.exp()` and `visualize.gamma()` is a *rate*, the number of
+  events per unit of time. One bus every 10 minutes is a rate of `1/10`.
+- `sd` in `visualize.norm()` is the *standard deviation*. If you know the variance,
+  use its square root.
+- `meanlog` and `sdlog` in `visualize.lnorm()` belong to the *logarithm* of the
+  values.
+
+The mean below the graph is a quick check. If it is not the one you expect, have
+another look at the parameters.

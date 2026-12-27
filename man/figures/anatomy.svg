@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 434" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="An annotated graph of a binomial distribution with 12 trials and a success probability of 0.5. The title names the distribution and its parameters. Below it stands the question and its answer: the probability of more than 4 and at most 8 is 0.733. The bars from 5 to 8 are filled, and their heights add up to 0.733. The other bars are gray. On the number line below the axis, an open dot at 4 means that 4 is left out, and a solid dot at 8 means that 8 counts. The last line gives the mean, 6, and the variance, 3.">
+<rect x="212" y="8" width="336" height="418" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<path d="M240.2 322V321.8H257.7V322ZM262 322V319.2H279.5V322ZM283.9 322V306.7H301.4V322ZM305.7 322V271H323.2V322ZM327.6 322V207.4H345V322ZM436.8 322V271H454.3V322ZM458.6 322V306.7H476.1V322ZM480.5 322V319.2H498V322ZM502.3 322V321.8H519.8V322Z" fill="#DDE2E9"/>
+<path d="M349.4 322V138.6H366.9V322ZM371.3 322V108H388.7V322ZM393.1 322V138.6H410.6V322ZM415 322V207.4H432.4V322Z" fill="#13294B" stroke="#FF5F05" stroke-width="1.75"/>
+<path d="M232 322H528" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="248.9" y="341" fill="#56606F" font-size="13" text-anchor="middle">0</text>
+<text x="270.8" y="341" fill="#56606F" font-size="13" text-anchor="middle">1</text>
+<text x="292.6" y="341" fill="#56606F" font-size="13" text-anchor="middle">2</text>
+<text x="314.5" y="341" fill="#56606F" font-size="13" text-anchor="middle">3</text>
+<text x="358.2" y="341" fill="#56606F" font-size="13" text-anchor="middle">5</text>
+<text x="380" y="341" fill="#56606F" font-size="13" text-anchor="middle">6</text>
+<text x="401.8" y="341" fill="#56606F" font-size="13" text-anchor="middle">7</text>
+<text x="445.5" y="341" fill="#56606F" font-size="13" text-anchor="middle">9</text>
+<text x="467.4" y="341" fill="#56606F" font-size="13" text-anchor="middle">10</text>
+<text x="489.2" y="341" fill="#56606F" font-size="13" text-anchor="middle">11</text>
+<text x="511.1" y="341" fill="#56606F" font-size="13" text-anchor="middle">12</text>
+<text x="336.3" y="341" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="423.7" y="341" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">8</text>
+<path d="M336.3 353H423.7" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<circle cx="336.3" cy="353" r="5" fill="#FFFFFF" stroke="#FF5F05" stroke-width="2.5"/>
+<circle cx="423.7" cy="353" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<text x="380" y="44" fill="#1F2937" font-size="15.5" text-anchor="middle"><tspan font-weight="700">Binomial distribution</tspan>, <tspan font-style="italic">n</tspan> = 12, <tspan font-style="italic">p</tspan> = 0.5</text>
+<text x="380" y="74" fill="#1F2937" font-size="15.5" text-anchor="middle">P(4 &lt; <tspan font-style="italic">X</tspan> ≤ 8) = 0.733</text>
+<text x="380" y="381" fill="#1F2937" font-size="14" text-anchor="middle"><tspan font-style="italic">x</tspan></text>
+<text x="380" y="405" fill="#1F2937" font-size="14" text-anchor="middle">μ = 6, σ² = 3</text>
+<path d="M150 39L236 39" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="236" cy="39" r="2.5" fill="#94A0B1"/>
+<text x="18" y="44" fill="#1F2937" font-size="14.5" font-weight="600">The distribution</text>
+<text x="18" y="63" fill="#56606F" font-size="13">and its parameters</text>
+<path d="M150 214L314.5 295.4" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="314.5" cy="295.4" r="2.5" fill="#94A0B1"/>
+<text x="18" y="206" fill="#1F2937" font-size="14.5" font-weight="600">Gray bars</text>
+<text x="18" y="225" fill="#56606F" font-size="13">Values outside of</text>
+<text x="18" y="243" fill="#56606F" font-size="13">the region</text>
+<path d="M150 353L326.3 353" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="326.3" cy="353" r="2.5" fill="#94A0B1"/>
+<text x="18" y="349" fill="#1F2937" font-size="14.5" font-weight="600">Open dot: &lt;</text>
+<text x="18" y="368" fill="#56606F" font-size="13">4 is left out</text>
+<path d="M604 69L472 69" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="472" cy="69" r="2.5" fill="#94A0B1"/>
+<text x="612" y="74" fill="#1F2937" font-size="14.5" font-weight="600">The probability</text>
+<text x="612" y="93" fill="#56606F" font-size="13">73.3% of all values</text>
+<text x="612" y="111" fill="#56606F" font-size="13">are above 4 and at</text>
+<text x="612" y="129" fill="#56606F" font-size="13">most 8</text>
+<path d="M604 200L427.7 241.4" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="427.7" cy="241.4" r="2.5" fill="#94A0B1"/>
+<text x="612" y="192" fill="#1F2937" font-size="14.5" font-weight="600">Filled bars</text>
+<text x="612" y="211" fill="#56606F" font-size="13">Their heights add</text>
+<text x="612" y="229" fill="#56606F" font-size="13">up to 0.733</text>
+<path d="M604 353L433.7 353" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="433.7" cy="353" r="2.5" fill="#94A0B1"/>
+<text x="612" y="329" fill="#1F2937" font-size="14.5" font-weight="600">Solid dot: ≤</text>
+<text x="612" y="348" fill="#56606F" font-size="13">8 counts</text>
+<path d="M604 400L440 400" fill="none" stroke="#94A0B1" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<circle cx="440" cy="400" r="2.5" fill="#94A0B1"/>
+<text x="612" y="393" fill="#1F2937" font-size="14.5" font-weight="600">Mean and variance</text>
+<text x="612" y="412" fill="#56606F" font-size="13">of all values</text>
+</svg>

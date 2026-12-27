@@ -1,86 +1,90 @@
-#' Visualize's Processing Function
-#' 
-#' Acts as a director of traffic and first line of error handling regarding
-#' submitted visualization requests. This function should only be used by
-#' advanced users.
-#' 
-#' 
-#' @param dist a string that should be contain a supported probability
-#' distributions name in R. Supported continuous distributions: `"beta"`,
-#' `"chisq"`, `"exp"`, `"gamma"`, `"norm"`, and
-#' `"unif"`. Supported discrete distributions: `"binom"`,
-#' `"geom"`, `"hyper"`, `"nbinom"`, and `"pois"`.
-#' @param stat a statistic to obtain the probability from. When using the
-#' "bounded" condition, you must supply the parameter as `stat =
-#' c(lower_bound, upper_bound)`. Otherwise, a simple `stat =
-#' desired_point` will suffice.
-#' @param params A list that must contain the necessary parameters for each
-#' distribution. For example, `params = list(mu = 1, sd = 1)` would be for
-#' a normal distribution with mean 1 and standard deviation 1. If you are not
-#' aware of the parameters for the distribution, consider using the
-#' `visualize.dist` functions listed under the "See Also" section.
-#' @param section Select how you want the statistic(s) evaluated via
-#' `section=` either `"lower"`,`"bounded"`, `"upper"`,
-#' or`"tails"`.
-#' @param strict Determines whether the probability will be generated as a
-#' strict (<, >) or equal to (<=, >=) inequality. `strict=` requires
-#' either values = 0 or =FALSE for strict OR values =1 or =TRUE for equal to.
-#' For bounded condition use: `strict=c(0,1)` or
-#' `strict=c(FALSE,TRUE)`.
-#' @return Returns a plot of the distribution according to the conditions
-#' supplied.
+#' Graph Any Supported Distribution
+#'
+#' Draws a distribution by its name in R, highlights a region and reports its
+#' probability. The functions named after a distribution, such as
+#' [visualize.norm()], do the same with named parameters.
+#'
+#' One default differs. For two statistics of a discrete distribution,
+#' `strict = c(0, 1)` leaves out the upper one, as in earlier versions. The
+#' functions named after a distribution include both.
+#'
+#' @param dist Name of the distribution in R, such as `"norm"` or `"binom"`.
+#'   [visualize.distributions] lists all of them.
+#' @param stat The statistic that marks the edge of the region. Bounded and
+#'   two-tailed regions need two, as in `stat = c(-1.96, 1.96)`.
+#' @param params A list with the parameters of the distribution, such as
+#'   `list(mu = 0, sd = 1)`. Use the names of the arguments in the matching
+#'   function or those that R uses, such as `mean` for `mu`, in any order.
+#'   Values without a name are taken in the order of the matching function.
+#' @param section Which region to highlight: `"lower"` for everything up to
+#'   `stat`, `"upper"` for everything from `stat` on, `"bounded"` for the
+#'   values between two statistics, or `"tails"` for the values outside them.
+#' @param strict Whether to leave out the statistic itself. `FALSE` or `0`
+#'   draws `<=` and `>=`, `TRUE` or `1` draws `<` and `>`.
+#'   Give two values to treat each side of a bounded or two-tailed region on
+#'   its own, as in `strict = c(TRUE, FALSE)`. Only discrete distributions use
+#'   this, because a single value has no probability in a continuous one.
+#' @param fill Color of the highlighted region.
+#' @param outline Color of its outline and of the marks below the axis.
+#' @param engine How to draw. `"base"` uses base graphics. `"ggplot2"` returns
+#'   a ggplot that you can add to, and needs the ggplot2 package. `"none"`
+#'   returns the numbers without drawing.
+#'
+#' @section Options:
+#' `fill`, `outline` and `engine` can be set for a whole session or document,
+#' as in `options(visualize.fill = "seagreen", visualize.engine = "ggplot2")`.
+#' An argument in the call always wins.
+#'
+#' @return With base graphics, a result that holds the probability, the mean,
+#'   the variance and the plotted data, returned invisibly. See
+#'   [visualize-result]. With `engine = "ggplot2"`, a ggplot.
 #' @author James Balamuta
 #' @export
-#' @seealso [visualize.beta()], [visualize.chisq()],
-#' [visualize.exp()], [visualize.gamma()],
-#' [visualize.norm()], [visualize.unif()],
-#' [visualize.binom()], [visualize.geom()],
-#' [visualize.hyper()], [visualize.nbinom()],
-#' [visualize.pois()].
-#' @references http://cran.r-project.org/web/views/Distributions.html
+#' @seealso [visualize.compare()] to draw several distributions on one graph.
+#'
+#' Continuous distributions: [visualize.beta()], [visualize.cauchy()],
+#' [visualize.chisq()], [visualize.exp()], [visualize.f()],
+#' [visualize.gamma()], [visualize.lnorm()], [visualize.logis()],
+#' [visualize.norm()], [visualize.t()], [visualize.unif()].
+#'
+#' Discrete distributions: [visualize.binom()], [visualize.geom()],
+#' [visualize.hyper()], [visualize.nbinom()], [visualize.pois()],
+#' [visualize.wilcox()].
+#' @references <https://cran.r-project.org/view=Distributions>
 #' @keywords visualize
 #' @examples
-#' 
-#' # Defaults to lower tail evaluation
-#' visualize.it(dist = 'norm', stat = 1, list(mu = 3 , sd = 2), section = "lower")
-#' 
-#' # Set to evaluate the upper tail.
-#' visualize.it(dist = 'norm', stat = 1, list(mu=3,sd=2),section="upper")
-#' 
-#' # Set to shade inbetween a bounded region.
-#' visualize.it(dist = 'norm', stat = c(-1,1), list(mu=0,sd=1), section="bounded")
-#' 
-#' # Gamma distribution evaluated at upper tail.
-#' visualize.it(dist = 'gamma', stat = 2, params = list(alpha=2,beta=1),section="upper")
-#' 
-#' # Binomial distribution evaluated at lower tail.
-#' visualize.it('binom', stat = 2, params = list(n=4,p=.5))
-#' 
-#' 
-visualize.it <-
-function(dist='norm', stat = c(0,1), params = list(mu = 0, sd = 1), section = "lower", strict = c(0,1)) {
-  dist = visualize.distributions[[casefold(dist)]]
-  if(is.null(dist)) stop("Distribution not found.\n")
-  if(length(params) != dist$params) stop("Invalid amount of parameters provided.\n")
-    
-  if(length(stat)>1 & (section != "bounded" & section != "tails")){ 
-    stop(paste('Supplied stat length > 1 and section="',section,'" requires one statistic. Please resubmit with stat=your_test_statistic.\n'))
+#' # Defaults to the lower tail.
+#' visualize.it(dist = "norm", stat = 1, list(mu = 3, sd = 2))
+#'
+#' # Highlight the upper tail.
+#' visualize.it(dist = "norm", stat = 1, list(mu = 3, sd = 2), section = "upper")
+#'
+#' # Highlight what lies between two statistics.
+#' visualize.it(dist = "norm", stat = c(-1, 1), list(mu = 0, sd = 1), section = "bounded")
+#'
+#' # Leave out the lower statistic, but not the upper one.
+#' visualize.it(dist = "binom", stat = c(1, 3), params = list(size = 4, prob = .5),
+#'              section = "bounded", strict = c(TRUE, FALSE))
+#'
+#' # Choose your own colors.
+#' visualize.it(dist = "pois", stat = 2, params = list(lambda = 3.5),
+#'              fill = "seagreen", outline = "black")
+visualize.it <- function(dist = "norm", stat = c(0, 1), params = list(mu = 0, sd = 1),
+                         section = if (length(stat) > 1) "bounded" else "lower", strict = c(0, 1),
+                         fill = NULL, outline = NULL, engine = NULL) {
+  entry <- find_distribution(dist)
+  if (entry$type == "continuous") {
+    visualize.continuous(entry, stat, params, section, fill, outline, engine)
+  } else {
+    visualize.discrete(entry, stat, params, section, strict, fill, outline, engine)
   }
-  else if(length(stat)<2 & (section == "bounded" | section == "tails")){ 
-    stop(paste('Supplied stat length < 2 and section="',section,'" requires two statistics. Please resubmit with stat=c(lower,upper).\n'))
-  }
+}
 
-  #distribution specific graphing call.
-  if(dist$type == "continuous"){ visualize.continuous(dist, stat, params, section)}
-  else{     
-    
-    #Ensures array is inbounds according to conditions
-    inequality = if(strict[[1]] == 0) {"equal to"} else {"strict"}
-    if(length(strict)<2 & (section == "bounded" | section == "tails")){ 
-      strict = c(strict[[1]],strict[[1]]) 
-      cat(paste("Supplied strict length < 2, setting inequalities to ", inequality, " inequality.\n"))
-    }
-    
-    visualize.discrete(dist, stat, params, section, strict)
-  } 
+find_distribution <- function(name) {
+  known <- names(visualize.distributions)
+  choices <- paste0("Choose one of: ", paste(sort(known), collapse = ", "), ".")
+  need(is.character(name) && length(name) == 1,
+       paste("Give the name of one distribution in quotes, such as \"norm\".", choices))
+  need(tolower(name) %in% known, sprintf("\"%s\" is not a supported distribution. %s", name, choices))
+  visualize.distributions[[tolower(name)]]
 }

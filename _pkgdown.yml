@@ -1,48 +1,88 @@
-url: http://r-pkg.thecoatlessprofessor.com/visualize/
+url: https://r-pkg.thecoatlessprofessor.com/visualize/
+
 template:
   bootstrap: 5
-
-reference:
-- subtitle: Continuous Distributions
-  desc: >
-    Visualize Distributions that are Continuous
-  contents:
-  - visualize.beta
-  - visualize.chisq
-  - visualize.exp
-  - visualize.gamma
-  - visualize.norm
-  - visualize.unif
-  - visualize.cauchy
-  - visualize.f
-  - visualize.lnorm
-  - visualize.t
-  - visualize.wilcox
-  - visualize.logis
-  - visualize.continuous
-- subtitle: Discrete Distributions
-  desc: >
-    Visualize Distributions that are Discrete
-  contents:
-  - visualize.binom
-  - visualize.geom
-  - visualize.hyper
-  - visualize.nbinom
-  - visualize.pois
-  - visualize.discrete
-  
-- subtitle: Low-level graph functions
-  desc: >
-    Underlying functions that power graphing for the package.
-  contents:
-  - visualize.continuous
-  - visualize.discrete
-  - visualize.it
+  light-switch: true
+  bslib:
+    primary: "#1D58A7"
+    base_font: {google: "Inter"}
+    code_font: {google: "JetBrains Mono"}
 
 navbar:
   structure:
-    left: [intro, reference, articles, tutorials, news, blog]
+    left: [intro, articles, reference, news, demo, blog]
+    right: [search, github, lightswitch]
   components:
+    demo:
+      text: Demo
+      href: https://r-pkg.thecoatlessprofessor.com/visualize/demo/
     blog:
       text: Blog posts
       href: https://blog.thecoatlessprofessor.com/projects/visualize/
+
+articles:
+  - title: Basics
+    desc: Read a graph, ask for a region, and get its limits right.
+    navbar: ~
+    contents:
+      - visualize
+      - strict-bounds
+
+  - title: Several distributions
+    desc: Find the one that fits, and see how they relate.
+    navbar: Several distributions
+    contents:
+      - choosing-a-distribution
+      - comparing-distributions
+
+reference:
+  - title: Distributions
+    desc: Draw a distribution, highlight a region and see its probability.
+
+  - subtitle: Counts
+    desc: Discrete distributions, drawn with bars.
+    contents:
+      - visualize.binom
+      - visualize.hyper
+      - visualize.geom
+      - visualize.nbinom
+      - visualize.pois
+
+  - subtitle: Measurements
+    desc: Continuous distributions, drawn as curves.
+    contents:
+      - visualize.norm
+      - visualize.unif
+      - visualize.exp
+      - visualize.gamma
+      - visualize.beta
+      - visualize.lnorm
+      - visualize.logis
+      - visualize.cauchy
+
+  - subtitle: Test statistics
+    desc: What the statistics of common tests look like when there is nothing to find.
+    contents:
+      - visualize.t
+      - visualize.chisq
+      - visualize.f
+      - visualize.wilcox
+
+  - title: Compare and explore
+    desc: Put several distributions on one graph, or move the sliders of an app.
+    contents:
+      - visualize.compare
+      - distribution
+      - visualize.app
+
+  - title: Any distribution
+    desc: Choose the distribution by its name, or bring your own.
+    contents:
+      - visualize.it
+      - visualize.continuous
+      - visualize.distributions
+
+  - title: Results
+    desc: What the functions return.
+    contents:
+      - visualize-result

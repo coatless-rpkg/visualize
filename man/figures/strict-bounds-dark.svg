@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 338" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Three graphs. At most 3, for a Poisson distribution with mean 3: a solid dot at 3, the bar at 3 is filled, and the probability is 0.647. Less than 3: an open dot at 3, the bar at 3 is gray, and the probability is 0.423. The bar at 3 was worth 0.224. On a curve, here the standard normal distribution up to 1, a single value is a line without width, so less than 1 and at most 1 have the same probability, 0.841.">
+<rect x="10" y="10" width="240" height="318" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<text x="130" y="42" fill="#E8EBF0" font-size="15.5" font-weight="600" text-anchor="middle">At most 3</text>
+<path d="M121.5 196V104.5H138.5V196ZM142.8 196V141.1H159.9V196ZM164.1 196V168.6H181.2V196ZM185.5 196V184.2H202.5V196ZM206.8 196V191.6H223.9V196Z" fill="#3C4553"/>
+<path d="M36.1 196V168.9H53.2V196ZM57.5 196V114.7H74.5V196ZM78.8 196V74H95.9V196ZM100.1 196V74H117.2V196Z" fill="#3577C4" stroke="#FF7A2E" stroke-width="1.75"/>
+<path d="M28 196H232" fill="none" stroke="#A6B0BD" stroke-width="1.25"/>
+<text x="44.7" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">0</text>
+<text x="66" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">1</text>
+<text x="87.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">2</text>
+<text x="130" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">4</text>
+<text x="151.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">5</text>
+<text x="172.7" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">6</text>
+<text x="194" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">7</text>
+<text x="215.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">8</text>
+<text x="108.7" y="215" fill="#E8EBF0" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<path d="M36.1 227H108.7" fill="none" stroke="#FF7A2E" stroke-width="2.5"/>
+<circle cx="108.7" cy="227" r="5" fill="#FF7A2E" stroke="#FF7A2E" stroke-width="2.5"/>
+<text x="130" y="262" fill="#E8EBF0" font-size="15" text-anchor="middle">P(<tspan font-style="italic">X</tspan> ≤ 3) = 0.647</text>
+<text x="130" y="290" fill="#B1BAC7" font-size="13" text-anchor="middle">The solid dot includes 3,</text>
+<text x="130" y="308" fill="#B1BAC7" font-size="13" text-anchor="middle">so its bar is filled.</text>
+<rect x="260" y="10" width="240" height="318" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<text x="380" y="42" fill="#E8EBF0" font-size="15.5" font-weight="600" text-anchor="middle">Less than 3</text>
+<path d="M350.1 196V74H367.2V196ZM371.5 196V104.5H388.5V196ZM392.8 196V141.1H409.9V196ZM414.1 196V168.6H431.2V196ZM435.5 196V184.2H452.5V196ZM456.8 196V191.6H473.9V196Z" fill="#3C4553"/>
+<path d="M286.1 196V168.9H303.2V196ZM307.5 196V114.7H324.5V196ZM328.8 196V74H345.9V196Z" fill="#3577C4" stroke="#FF7A2E" stroke-width="1.75"/>
+<path d="M278 196H482" fill="none" stroke="#A6B0BD" stroke-width="1.25"/>
+<text x="294.7" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">0</text>
+<text x="316" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">1</text>
+<text x="337.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">2</text>
+<text x="380" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">4</text>
+<text x="401.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">5</text>
+<text x="422.7" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">6</text>
+<text x="444" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">7</text>
+<text x="465.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">8</text>
+<text x="358.7" y="215" fill="#E8EBF0" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<path d="M286.1 227H358.7" fill="none" stroke="#FF7A2E" stroke-width="2.5"/>
+<circle cx="358.7" cy="227" r="5" fill="#1A1F27" stroke="#FF7A2E" stroke-width="2.5"/>
+<text x="380" y="262" fill="#E8EBF0" font-size="15" text-anchor="middle">P(<tspan font-style="italic">X</tspan> &lt; 3) = 0.423</text>
+<text x="380" y="290" fill="#B1BAC7" font-size="13" text-anchor="middle">The open dot leaves 3 out.</text>
+<text x="380" y="308" fill="#B1BAC7" font-size="13" text-anchor="middle">Its bar was worth 0.224.</text>
+<rect x="510" y="10" width="240" height="318" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<text x="630" y="42" fill="#E8EBF0" font-size="15.5" font-weight="600" text-anchor="middle">On a curve</text>
+<path d="M534 195.5L541.2 194.8L547 193.9L552.2 192.5L557 190.7L561.4 188.3L565.7 185.3L570 181.3L573.8 176.9L577.2 172.3L580.6 167L583.9 161L587.8 153.2L594.2 138.5L608.4 103.1L612.1 94.9L615.5 88.1L617.5 84.7L619.4 81.7L621.4 79.2L623 77.5L624.9 75.9L626.6 74.8L628.2 74.2L630 74L631.8 74.2L633.4 74.8L635.1 75.9L637 77.5L638.6 79.2L640.6 81.7L642.5 84.7L644.5 88.1L647.9 94.9L651.6 103.1L665.8 138.5L672.2 153.2L676.1 161L679.4 167L682.8 172.3L686.2 176.9L690 181.3L694.3 185.3L698.6 188.3L703 190.7L707.8 192.5L713 193.9L718.8 194.8L726 195.5" fill="none" stroke="#A6B0BD" stroke-width="1.75"/>
+<path d="M534 195.5L541.2 194.8L547.4 193.8L553.2 192.2L558 190.2L562.3 187.7L566.7 184.4L571 180.3L574.8 175.6L578.2 170.8L581.5 165.3L584.9 159.1L588.2 152.2L594.5 137.9L608 104.3L611.2 96.8L614.2 90.7L617.2 85.3L620.3 80.5L623.3 77.2L626 75.2L627.8 74.3L629.5 74L631.1 74.1L632.9 74.6L634.8 75.6L636.6 77.1L638.5 79.1L640.5 81.6L642.4 84.6L644.4 88L648.3 95.8L653 106.6L659.2 122V196H534Z" fill="#3577C4"/>
+<path d="M534 195.5L541.2 194.8L547.4 193.8L553.2 192.2L558 190.2L562.3 187.7L566.7 184.4L571 180.3L574.8 175.6L578.2 170.8L581.5 165.3L584.9 159.1L588.2 152.2L594.5 137.9L608 104.3L611.2 96.8L614.2 90.7L617.2 85.3L620.3 80.5L623.3 77.2L626 75.2L627.8 74.3L629.5 74L631.1 74.1L632.9 74.6L634.8 75.6L636.6 77.1L638.5 79.1L640.5 81.6L642.4 84.6L644.4 88L648.3 95.8L653 106.6L659.2 122V196" fill="none" stroke="#FF7A2E" stroke-width="2.25" stroke-linejoin="round"/>
+<path d="M528 196H732" fill="none" stroke="#A6B0BD" stroke-width="1.25"/>
+<text x="542.5" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">-3</text>
+<text x="571.7" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">-2</text>
+<text x="600.8" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">-1</text>
+<text x="630" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">0</text>
+<text x="688.3" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">2</text>
+<text x="717.5" y="215" fill="#B1BAC7" font-size="13" text-anchor="middle">3</text>
+<text x="659.2" y="215" fill="#E8EBF0" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M534 227H659.2" fill="none" stroke="#FF7A2E" stroke-width="2.5"/>
+<path d="M530 227l10 -5v10z" fill="#FF7A2E"/>
+<circle cx="659.2" cy="227" r="5" fill="#FF7A2E" stroke="#FF7A2E" stroke-width="2.5"/>
+<text x="630" y="262" fill="#E8EBF0" font-size="15" text-anchor="middle">P(<tspan font-style="italic">Z</tspan> ≤ 1) = 0.841</text>
+<text x="630" y="290" fill="#B1BAC7" font-size="13" text-anchor="middle">A single value is a line without</text>
+<text x="630" y="308" fill="#B1BAC7" font-size="13" text-anchor="middle">width. So &lt; gives the same result.</text>
+</svg>

@@ -1,3 +1,80 @@
+# visualize 5.0.0 - Live Update - "Seeing is Comparing"
+
+Calls written for 4.5.0 keep working. Some of them now report different
+numbers, because those numbers were wrong before. See the bug fixes below.
+
+## NEW
+
+- `visualize.compare()` draws up to six distributions on one graph, continuous
+  and discrete ones together, and compares their probabilities (#6). Name them
+  with `distribution()`, as in `distribution("norm", mu = 100, sd = 15)`.
+- Every function has the arguments `fill` and `outline` to change the colors of
+  the highlighted region. Set `options(visualize.fill = , visualize.outline = )`
+  to change them for a whole document (#11).
+- Graphs can be drawn with ggplot2. Use `engine = "ggplot2"` to get a ggplot
+  that you can add to, or `options(visualize.engine = "ggplot2")` to switch a
+  whole document. ggplot2 is optional, and base graphics remain the default.
+- `visualize.app()` opens an app to explore and compare distributions. It needs
+  the suggested packages shiny and bslib. The same app runs in a web browser
+  without R at <https://r-pkg.thecoatlessprofessor.com/visualize/demo/>.
+- Functions return the probability, mean, variance and plotted data. Use
+  `engine = "none"` to compute them without drawing.
+- `visualize.wilcox()` supports `strict`.
+- Four articles with annotated figures explain how to read a graph, when `<` and
+  `<=` differ, which distribution to choose, and how distributions relate. Start
+  with `vignette("visualize")`.
+- The package has a logo, in a light and a dark version. The dots of its two i's
+  are the marks of a region: the open one leaves its value out, the solid one
+  includes it.
+
+## CHANGES
+
+- The probability marks are back. A number line below the axis shows the region:
+  an open dot leaves its value out (<), a solid dot includes it, and an arrow
+  means that the distribution goes on past the edge of the graph. The marks line
+  up with the axis and with the bars.
+- Graphs show the whole distribution, and stretch to a statistic that lies
+  outside of it. The values on the axis are the values of the distribution, so
+  functions such as `abline()` line up with bars, too.
+- The statistic is printed in bold on the axis, and labels no longer overlap.
+  Text sizes and marks adapt when a plot window is resized.
+- Numbers that you type appear the way you typed them. Computed ones, such as the
+  variance, have four digits instead of three.
+- Text takes the foreground color, so `par(bg = "black", fg = "white")` is all
+  it takes to draw on a dark background.
+- Statistics can be given in any order. So can the parameters of
+  `visualize.it()`, as long as they have names. It understands those of the
+  matching function and those that R uses, such as `mean` for `mu`, and warns
+  about any other name.
+- A region from 3 to 3 is labeled as what it is, `P(X = 3)`.
+- Statistics that are not whole numbers are no longer rounded for discrete
+  distributions, so `visualize.pois(2.7)` shows the probability of at most 2.7.
+- Functions stop with a message that names the problem when a parameter is not
+  allowed.
+- `visualize.distributions` is now plain code. Its entries gained `defaults`,
+  `support` and `symmetric`, and its help page explains how to write your own.
+- The website has a light and a dark theme and groups the functions by what you
+  look at: counts, measurements and test statistics.
+- Switched `README` to use `README.qmd`.
+
+## BUG FIXES
+
+- Corrected the mean and variance of the exponential and the gamma
+  distribution (#15).
+- Corrected the mean of the geometric and the negative binomial distribution. R
+  counts the failures before a success, and not the trials.
+- `visualize.logis()` used the location as the scale, so its graph, probability
+  and variance were wrong whenever the two differed.
+- The title of the hypergeometric distribution showed `m` and `n` the wrong way
+  round.
+- The Wilcoxon rank sum distribution is discrete and is drawn with bars. Its
+  bounded, upper and two-tailed probabilities missed the statistic itself.
+- `visualize.t()` works with one or two degrees of freedom.
+- Reports an infinite mean or variance of the F and the t distribution as
+  infinite, and an undefined one as undefined.
+- Small upper tails are no longer shown as 0.
+- `visualize.it()` works with its own default arguments.
+
 # visualize 4.5.0 - Hotfix - "Seeing is Greek"
 
 ## CHANGES

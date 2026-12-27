@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Four graphs of the standard normal distribution, one for each value of section. Lower tail: everything up to 1 is filled, probability 0.841. Between: from minus 1 to 1, probability 0.683. Upper tail: everything from 1 on, probability 0.159. Both tails: everything up to minus 1 and from 1 on, probability 0.317.">
+<rect x="10" y="10" width="365" height="224" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<text x="28" y="41" fill="#1F2937" font-size="15.5" font-weight="600">Lower tail</text>
+<text x="357" y="41" fill="#56606F" font-size="12.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">section = "lower"</text>
+<path d="M52 155.6L62.5 155.1L71 154.3L78.7 153.2L85.7 151.8L92 150L98.4 147.6L104.7 144.4L110.3 140.9L115.2 137.3L120.1 133.2L125.1 128.4L130.7 122.3L135.3 116.9L140.1 110.8L161 82.9L166.3 76.4L171.3 71.1L174.2 68.4L177 66.1L179.9 64.1L182.2 62.7L185 61.5L187.6 60.6L189.8 60.2L192.5 60L195.2 60.2L197.4 60.6L200 61.5L202.8 62.7L205.1 64.1L208 66.1L210.8 68.4L213.7 71.1L218.7 76.4L224 82.9L244.9 110.8L249.7 116.9L254.3 122.3L259.9 128.4L264.9 133.2L269.8 137.3L274.7 140.9L280.3 144.4L286.6 147.6L293 150L299.3 151.8L306.3 153.2L314 154.3L322.5 155.1L333 155.6" fill="none" stroke="#6B7280" stroke-width="1.75"/>
+<path d="M52 155.6L62.5 155.1L71.7 154.2L80.1 153L87.1 151.4L93.4 149.5L99.8 146.9L106.1 143.6L111.7 140L116.6 136.2L121.5 131.9L126.5 127L131.4 121.5L135.6 116.5L140.5 110.2L160.2 83.8L165 77.9L169.3 73.2L173.7 68.9L178.3 65.1L182.7 62.5L186.6 60.9L189.3 60.3L191.8 60L194.1 60.1L196.8 60.5L199.5 61.3L202.2 62.5L205 64L207.8 66L210.7 68.3L213.6 71L219.3 77.2L226.2 85.7L235.2 97.8V156H52Z" fill="#13294B"/>
+<path d="M52 155.6L62.5 155.1L71.7 154.2L80.1 153L87.1 151.4L93.4 149.5L99.8 146.9L106.1 143.6L111.7 140L116.6 136.2L121.5 131.9L126.5 127L131.4 121.5L135.6 116.5L140.5 110.2L160.2 83.8L165 77.9L169.3 73.2L173.7 68.9L178.3 65.1L182.7 62.5L186.6 60.9L189.3 60.3L191.8 60L194.1 60.1L196.8 60.5L199.5 61.3L202.2 62.5L205 64L207.8 66L210.7 68.3L213.6 71L219.3 77.2L226.2 85.7L235.2 97.8V156" fill="none" stroke="#FF5F05" stroke-width="2.25" stroke-linejoin="round"/>
+<path d="M46 156H339" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="64.4" y="175" fill="#56606F" font-size="13" text-anchor="middle">-3</text>
+<text x="107.1" y="175" fill="#56606F" font-size="13" text-anchor="middle">-2</text>
+<text x="149.8" y="175" fill="#56606F" font-size="13" text-anchor="middle">-1</text>
+<text x="192.5" y="175" fill="#56606F" font-size="13" text-anchor="middle">0</text>
+<text x="277.9" y="175" fill="#56606F" font-size="13" text-anchor="middle">2</text>
+<text x="320.6" y="175" fill="#56606F" font-size="13" text-anchor="middle">3</text>
+<text x="235.2" y="175" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M52 187H235.2" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<path d="M48 187l10 -5v10z" fill="#FF5F05"/>
+<circle cx="235.2" cy="187" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<text x="192.5" y="218" fill="#1F2937" font-size="15" text-anchor="middle">P(<tspan font-style="italic">Z</tspan> ≤ 1) = 0.841</text>
+<rect x="385" y="10" width="365" height="224" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<text x="403" y="41" fill="#1F2937" font-size="15.5" font-weight="600">Between</text>
+<text x="732" y="41" fill="#56606F" font-size="12.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">section = "bounded"</text>
+<path d="M427 155.6L437.5 155.1L446 154.3L453.7 153.2L460.7 151.8L467 150L473.4 147.6L479.7 144.4L485.3 140.9L490.2 137.3L495.1 133.2L500.1 128.4L505.7 122.3L510.3 116.9L515.1 110.8L536 82.9L541.3 76.4L546.3 71.1L549.2 68.4L552 66.1L554.9 64.1L557.2 62.7L560 61.5L562.6 60.6L564.8 60.2L567.5 60L570.2 60.2L572.4 60.6L575 61.5L577.8 62.7L580.1 64.1L583 66.1L585.8 68.4L588.7 71.1L593.7 76.4L599 82.9L619.9 110.8L624.7 116.9L629.3 122.3L634.9 128.4L639.9 133.2L644.8 137.3L649.7 140.9L655.3 144.4L661.6 147.6L668 150L674.3 151.8L681.3 153.2L689 154.3L697.5 155.1L708 155.6" fill="none" stroke="#6B7280" stroke-width="1.75"/>
+<path d="M524.8 97.8L533.1 86.6L538.7 79.5L544.3 73.2L549.2 68.4L553.9 64.8L556.1 63.3L558.4 62.2L561.1 61.1L563.2 60.5L565.4 60.1L567.5 60L569.6 60.1L571.8 60.5L573.9 61.1L576.6 62.2L578.9 63.3L581.1 64.8L585.8 68.4L590.7 73.2L596.3 79.5L601.9 86.6L610.2 97.8V156H524.8Z" fill="#13294B"/>
+<path d="M524.8 156L524.8 97.8L533.1 86.6L538.7 79.5L544.3 73.2L549.2 68.4L553.9 64.8L556.1 63.3L558.4 62.2L561.1 61.1L563.2 60.5L565.4 60.1L567.5 60L569.6 60.1L571.8 60.5L573.9 61.1L576.6 62.2L578.9 63.3L581.1 64.8L585.8 68.4L590.7 73.2L596.3 79.5L601.9 86.6L610.2 97.8V156" fill="none" stroke="#FF5F05" stroke-width="2.25" stroke-linejoin="round"/>
+<path d="M421 156H714" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="439.4" y="175" fill="#56606F" font-size="13" text-anchor="middle">-3</text>
+<text x="482.1" y="175" fill="#56606F" font-size="13" text-anchor="middle">-2</text>
+<text x="567.5" y="175" fill="#56606F" font-size="13" text-anchor="middle">0</text>
+<text x="652.9" y="175" fill="#56606F" font-size="13" text-anchor="middle">2</text>
+<text x="695.6" y="175" fill="#56606F" font-size="13" text-anchor="middle">3</text>
+<text x="524.8" y="175" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">-1</text>
+<text x="610.2" y="175" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M524.8 187H610.2" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<circle cx="524.8" cy="187" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<circle cx="610.2" cy="187" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<text x="567.5" y="218" fill="#1F2937" font-size="15" text-anchor="middle">P(-1 ≤ <tspan font-style="italic">Z</tspan> ≤ 1) = 0.683</text>
+<rect x="10" y="246" width="365" height="224" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<text x="28" y="277" fill="#1F2937" font-size="15.5" font-weight="600">Upper tail</text>
+<text x="357" y="277" fill="#56606F" font-size="12.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">section = "upper"</text>
+<path d="M52 391.6L62.5 391.1L71 390.3L78.7 389.2L85.7 387.8L92 386L98.4 383.6L104.7 380.4L110.3 376.9L115.2 373.3L120.1 369.2L125.1 364.4L130.7 358.3L135.3 352.9L140.1 346.8L161 318.9L166.3 312.4L171.3 307.1L174.2 304.4L177 302.1L179.9 300.1L182.2 298.7L185 297.5L187.6 296.6L189.8 296.2L192.5 296L195.2 296.2L197.4 296.6L200 297.5L202.8 298.7L205.1 300.1L208 302.1L210.8 304.4L213.7 307.1L218.7 312.4L224 318.9L244.9 346.8L249.7 352.9L254.3 358.3L259.9 364.4L264.9 369.2L269.8 373.3L274.7 376.9L280.3 380.4L286.6 383.6L293 386L299.3 387.8L306.3 389.2L314 390.3L322.5 391.1L333 391.6" fill="none" stroke="#6B7280" stroke-width="1.75"/>
+<path d="M235.2 333.8L242.7 343.9L248.5 351.3L253.6 357.5L258.5 363L263.5 367.9L268.4 372.2L273.3 376L278.9 379.6L283.8 382.3L289.4 384.7L295.1 386.6L301.4 388.3L307.7 389.5L315.4 390.5L323.9 391.2L333 391.6V392H235.2Z" fill="#13294B"/>
+<path d="M235.2 392L235.2 333.8L242.7 343.9L248.5 351.3L253.6 357.5L258.5 363L263.5 367.9L268.4 372.2L273.3 376L278.9 379.6L283.8 382.3L289.4 384.7L295.1 386.6L301.4 388.3L307.7 389.5L315.4 390.5L323.9 391.2L333 391.6" fill="none" stroke="#FF5F05" stroke-width="2.25" stroke-linejoin="round"/>
+<path d="M46 392H339" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="64.4" y="411" fill="#56606F" font-size="13" text-anchor="middle">-3</text>
+<text x="107.1" y="411" fill="#56606F" font-size="13" text-anchor="middle">-2</text>
+<text x="149.8" y="411" fill="#56606F" font-size="13" text-anchor="middle">-1</text>
+<text x="192.5" y="411" fill="#56606F" font-size="13" text-anchor="middle">0</text>
+<text x="277.9" y="411" fill="#56606F" font-size="13" text-anchor="middle">2</text>
+<text x="320.6" y="411" fill="#56606F" font-size="13" text-anchor="middle">3</text>
+<text x="235.2" y="411" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M235.2 423H333" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<path d="M337 423l-10 -5v10z" fill="#FF5F05"/>
+<circle cx="235.2" cy="423" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<text x="192.5" y="454" fill="#1F2937" font-size="15" text-anchor="middle">P(<tspan font-style="italic">Z</tspan> ≥ 1) = 0.159</text>
+<rect x="385" y="246" width="365" height="224" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<text x="403" y="277" fill="#1F2937" font-size="15.5" font-weight="600">Both tails</text>
+<text x="732" y="277" fill="#56606F" font-size="12.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">section = "tails"</text>
+<path d="M427 391.6L437.5 391.1L446 390.3L453.7 389.2L460.7 387.8L467 386L473.4 383.6L479.7 380.4L485.3 376.9L490.2 373.3L495.1 369.2L500.1 364.4L505.7 358.3L510.3 352.9L515.1 346.8L536 318.9L541.3 312.4L546.3 307.1L549.2 304.4L552 302.1L554.9 300.1L557.2 298.7L560 297.5L562.6 296.6L564.8 296.2L567.5 296L570.2 296.2L572.4 296.6L575 297.5L577.8 298.7L580.1 300.1L583 302.1L585.8 304.4L588.7 307.1L593.7 312.4L599 318.9L619.9 346.8L624.7 352.9L629.3 358.3L634.9 364.4L639.9 369.2L644.8 373.3L649.7 376.9L655.3 380.4L661.6 383.6L668 386L674.3 387.8L681.3 389.2L689 390.3L697.5 391.1L708 391.6" fill="none" stroke="#6B7280" stroke-width="1.75"/>
+<path d="M427 391.6L436.1 391.2L444.6 390.5L452.3 389.5L458.6 388.3L464.9 386.6L470.6 384.7L476.2 382.3L481.1 379.6L486.7 376L491.6 372.2L496.5 367.9L501.5 363L506.4 357.5L511.5 351.3L517.3 343.9L524.8 333.8V392H427Z" fill="#13294B"/>
+<path d="M427 391.6L436.1 391.2L444.6 390.5L452.3 389.5L458.6 388.3L464.9 386.6L470.6 384.7L476.2 382.3L481.1 379.6L486.7 376L491.6 372.2L496.5 367.9L501.5 363L506.4 357.5L511.5 351.3L517.3 343.9L524.8 333.8V392" fill="none" stroke="#FF5F05" stroke-width="2.25" stroke-linejoin="round"/>
+<path d="M610.2 333.8L617.7 343.9L623.5 351.3L628.6 357.5L633.5 363L638.5 367.9L643.4 372.2L648.3 376L653.9 379.6L658.8 382.3L664.4 384.7L670.1 386.6L676.4 388.3L682.7 389.5L690.4 390.5L698.9 391.2L708 391.6V392H610.2Z" fill="#13294B"/>
+<path d="M610.2 392L610.2 333.8L617.7 343.9L623.5 351.3L628.6 357.5L633.5 363L638.5 367.9L643.4 372.2L648.3 376L653.9 379.6L658.8 382.3L664.4 384.7L670.1 386.6L676.4 388.3L682.7 389.5L690.4 390.5L698.9 391.2L708 391.6" fill="none" stroke="#FF5F05" stroke-width="2.25" stroke-linejoin="round"/>
+<path d="M421 392H714" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="439.4" y="411" fill="#56606F" font-size="13" text-anchor="middle">-3</text>
+<text x="482.1" y="411" fill="#56606F" font-size="13" text-anchor="middle">-2</text>
+<text x="567.5" y="411" fill="#56606F" font-size="13" text-anchor="middle">0</text>
+<text x="652.9" y="411" fill="#56606F" font-size="13" text-anchor="middle">2</text>
+<text x="695.6" y="411" fill="#56606F" font-size="13" text-anchor="middle">3</text>
+<text x="524.8" y="411" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">-1</text>
+<text x="610.2" y="411" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M427 423H524.8M610.2 423H708" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<path d="M423 423l10 -5v10z" fill="#FF5F05"/>
+<path d="M712 423l-10 -5v10z" fill="#FF5F05"/>
+<circle cx="524.8" cy="423" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<circle cx="610.2" cy="423" r="5" fill="#FF5F05" stroke="#FF5F05" stroke-width="2.5"/>
+<text x="567.5" y="454" fill="#1F2937" font-size="15" text-anchor="middle">P(<tspan font-style="italic">Z</tspan> ≤ -1) + P(<tspan font-style="italic">Z</tspan> ≥ 1) = 0.317</text>
+</svg>

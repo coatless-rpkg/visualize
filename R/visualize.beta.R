@@ -1,38 +1,29 @@
 #' Visualize Beta Distribution
-#' 
-#' Generates a plot of the Beta distribution with user specified parameters.
-#' 
-#' 
-#' @param stat a statistic to obtain the probability from. When using the
-#' "bounded" condition, you must supply the parameter as `stat =
-#' c(lower_bound, upper_bound)`. Otherwise, a simple `stat =
-#' desired_point` will suffice.
-#' @param alpha `alpha` is considered to be *shape1* by R's
-#' implementation of the beta distribution. `alpha` must be greater than
-#' 0.
-#' @param beta `beta` is considered to be *shape2* by R's
-#' implementation of the beta distribution. `beta` must be greater than 0.
-#' @param section Select how you want the statistic(s) evaluated via
-#' `section=` either `"lower"`,`"bounded"`, `"upper"`,
-#' or`"tails"`.
-#' @return Returns a plot of the distribution according to the conditions
-#' supplied.
+#'
+#' Draws the beta distribution, which describes proportions between 0 and 1. A
+#' region is highlighted and its probability reported.
+#'
+#' @param alpha First shape parameter, called `shape1` in [dbeta()]. Must be
+#'   greater than 0.
+#' @param beta Second shape parameter, called `shape2` in [dbeta()]. Must be
+#'   greater than 0.
+#' @inheritParams visualize.it
+#' @inherit visualize.it return
 #' @author James Balamuta
 #' @export
 #' @seealso [visualize.it()], [dbeta()].
 #' @keywords continuous-distribution
 #' @examples
-#' 
 #' # Evaluates lower tail.
-#' visualize.beta(stat = 1, alpha = 2, beta = 3, section = "lower") 
-#' 
+#' visualize.beta(stat = .5, alpha = 2, beta = 3, section = "lower")
+#'
 #' # Evaluates bounded region.
-#' visualize.beta(stat = c(.5,1), alpha = 4, beta = 3, section = "bounded") 
-#' 
+#' visualize.beta(stat = c(.5, 1), alpha = 4, beta = 3, section = "bounded")
+#'
 #' # Evaluates upper tail.
-#' visualize.beta(stat = 1, alpha = 2, beta = 3, section = "upper") 
-#' 
-visualize.beta <-
-function(stat = 1, alpha = 3, beta = 2, section = "lower") {
-  visualize.it('beta', stat = stat, list(alpha = alpha, beta = beta),section = section)
+#' visualize.beta(stat = .5, alpha = 2, beta = 3, section = "upper")
+visualize.beta <- function(stat = 1, alpha = 3, beta = 2, section = "lower",
+                           fill = NULL, outline = NULL, engine = NULL) {
+  visualize.it("beta", stat, list(alpha = alpha, beta = beta), section,
+               fill = fill, outline = outline, engine = engine)
 }

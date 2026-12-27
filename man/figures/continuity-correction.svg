@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 358" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Two graphs of the same bars of a binomial distribution with 20 trials, with a normal curve over them. Left: the area under the curve ends at 12, in the middle of the bar at 12, so half of that bar is missing. The curve gives 0.814, but the bars add up to 0.868. Right: the area ends at 12.5, where the bar ends. The curve gives 0.868, the same as the bars.">
+<rect x="10" y="10" width="365" height="338" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<text x="192.5" y="41" fill="#1F2937" font-size="15.5" font-weight="600" text-anchor="middle">Half of the bar at 12 is missing</text>
+<path d="M34 226V87.5H79.3V226ZM79.3 226V73.6H124.6V226ZM124.6 226V87.5H169.9V226ZM169.9 226V122.1H215.1V226ZM215.1 226V162.1H260.4V226ZM260.4 226V194H305.7V226ZM305.7 226V213.2H351V226Z" fill="#DDE2E9" stroke="#FFFFFF" stroke-width="1.75"/>
+<path d="M28 226H357" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="56.6" y="245" fill="#56606F" font-size="13" text-anchor="middle">9</text>
+<text x="101.9" y="245" fill="#56606F" font-size="13" text-anchor="middle">10</text>
+<text x="147.2" y="245" fill="#56606F" font-size="13" text-anchor="middle">11</text>
+<text x="192.5" y="245" fill="#56606F" font-size="13" text-anchor="middle">12</text>
+<text x="237.8" y="245" fill="#56606F" font-size="13" text-anchor="middle">13</text>
+<text x="283.1" y="245" fill="#56606F" font-size="13" text-anchor="middle">14</text>
+<text x="328.4" y="245" fill="#56606F" font-size="13" text-anchor="middle">15</text>
+<path d="M34 102.8L45.2 94.1L50.7 90.2L55.5 87.1L60.3 84.2L65.1 81.6L69.8 79.3L74.6 77.2L79.4 75.5L84.2 74L89 73L92.9 72.3L97.7 71.8L101.7 71.7L105.7 71.8L110.5 72.2L114.4 72.9L119.2 73.9L123.2 75.1L128 76.7L132.8 78.7L137.5 81L142.3 83.5L147.1 86.3L156.7 92.7L167 100.5L179 110.5L192.5 122.6V226H34Z" fill="#13294B" fill-opacity="0.85"/>
+<path d="M34 102.8L40.4 97.7L46.7 93L53.1 88.6L59.5 84.7L65.9 81.2L70.6 78.9L77 76.3L81.8 74.7L88.2 73.1L92.9 72.3L99.3 71.7L104.1 71.7L108.9 72.1L115.2 73L120 74.1L126.4 76.1L134.4 79.4L139.1 81.8L143.9 84.4L148.7 87.3L153.5 90.4L163 97.4L172.6 105L182.1 113.3L191.7 121.8L220.4 148.1L236.3 162L245.9 169.8L253.8 175.9L263.4 182.7L271.4 187.9L280.9 193.6L290.5 198.7L300 203.2L309.6 207.2L319.1 210.5L328.7 213.4L339.8 216.2L351 218.5" fill="none" stroke="#6B7280" stroke-width="2"/>
+<path d="M169.9 226V122.1H215.1V226" fill="none" stroke="#FF5F05" stroke-width="1.75" stroke-dasharray="4 3"/>
+<path d="M192.5 226V122.6" fill="none" stroke="#FF5F05" stroke-width="3"/>
+<path d="M34 257H192.5" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<path d="M30 257l10 -5v10z" fill="#FF5F05"/>
+<circle cx="192.5" cy="257" r="6" fill="#FF5F05"/>
+<text x="192.5" y="279" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">stat = 12</text>
+<text x="192.5" y="307" fill="#1F2937" font-size="15" font-weight="600" text-anchor="middle">Normal curve: 0.814</text>
+<text x="192.5" y="329" fill="#56606F" font-size="13" text-anchor="middle">Too small. The bars add up to 0.868.</text>
+<rect x="385" y="10" width="365" height="338" rx="10" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="1.5"/>
+<text x="567.5" y="41" fill="#1F2937" font-size="15.5" font-weight="600" text-anchor="middle">The whole bar at 12 counts</text>
+<path d="M409 226V87.5H454.3V226ZM454.3 226V73.6H499.6V226ZM499.6 226V87.5H544.9V226ZM544.9 226V122.1H590.1V226ZM590.1 226V162.1H635.4V226ZM635.4 226V194H680.7V226ZM680.7 226V213.2H726V226Z" fill="#DDE2E9" stroke="#FFFFFF" stroke-width="1.75"/>
+<path d="M403 226H732" fill="none" stroke="#6B7280" stroke-width="1.25"/>
+<text x="431.6" y="245" fill="#56606F" font-size="13" text-anchor="middle">9</text>
+<text x="476.9" y="245" fill="#56606F" font-size="13" text-anchor="middle">10</text>
+<text x="522.2" y="245" fill="#56606F" font-size="13" text-anchor="middle">11</text>
+<text x="567.5" y="245" fill="#56606F" font-size="13" text-anchor="middle">12</text>
+<text x="612.8" y="245" fill="#56606F" font-size="13" text-anchor="middle">13</text>
+<text x="658.1" y="245" fill="#56606F" font-size="13" text-anchor="middle">14</text>
+<text x="703.4" y="245" fill="#56606F" font-size="13" text-anchor="middle">15</text>
+<path d="M409 102.8L415.4 97.7L420.8 93.6L426.3 89.8L431.8 86.3L437.2 83.1L442.7 80.3L448.1 77.8L452.7 76.1L458.2 74.3L462.7 73.2L468.2 72.3L472.7 71.8L477.3 71.7L481.8 71.9L486.4 72.4L491.8 73.4L496.4 74.5L500.9 76L505.5 77.7L510.9 80.2L515.5 82.5L521 85.6L526.4 89.1L531.9 92.8L541.9 100.4L553.7 110.3L565.6 120.8L590.1 143.4V226H409Z" fill="#13294B" fill-opacity="0.85"/>
+<path d="M409 102.8L415.4 97.7L421.7 93L428.1 88.6L434.5 84.7L440.9 81.2L445.6 78.9L452 76.3L456.8 74.7L463.2 73.1L467.9 72.3L474.3 71.7L479.1 71.7L483.9 72.1L490.2 73L495 74.1L501.4 76.1L509.4 79.4L514.1 81.8L518.9 84.4L523.7 87.3L528.5 90.4L538 97.4L547.6 105L557.1 113.3L566.7 121.8L595.4 148.1L611.3 162L620.9 169.8L628.8 175.9L638.4 182.7L646.4 187.9L655.9 193.6L665.5 198.7L675 203.2L684.6 207.2L694.1 210.5L703.7 213.4L714.8 216.2L726 218.5" fill="none" stroke="#6B7280" stroke-width="2"/>
+<path d="M544.9 226V122.1H590.1V226" fill="none" stroke="#FF5F05" stroke-width="1.75" stroke-dasharray="4 3"/>
+<path d="M590.1 226V143.4" fill="none" stroke="#FF5F05" stroke-width="3"/>
+<path d="M409 257H590.1" fill="none" stroke="#FF5F05" stroke-width="2.5"/>
+<path d="M405 257l10 -5v10z" fill="#FF5F05"/>
+<circle cx="590.1" cy="257" r="6" fill="#FF5F05"/>
+<text x="590.1" y="279" fill="#1F2937" font-size="13" font-weight="700" text-anchor="middle">stat = 12.5</text>
+<text x="567.5" y="307" fill="#1F2937" font-size="15" font-weight="600" text-anchor="middle">Normal curve: 0.868</text>
+<text x="567.5" y="329" fill="#56606F" font-size="13" text-anchor="middle">Very close. The bars add up to 0.868.</text>
+</svg>

@@ -6,26 +6,28 @@
 \alias{visualize-package}
 \title{visualize: Graph Probability Distributions with User Supplied Parameters and Statistics}
 \description{
-Graphs the pdf or pmf and highlights what area or probability is present in user defined locations. Visualize is able to provide lower tail, bounded, upper tail, and two tail calculations. Supports strict and equal to inequalities. Also provided on the graph is the mean and variance of the distribution.
+Graphs the pdf or pmf and highlights what area or probability is present in user defined locations. Visualize is able to provide lower tail, bounded, upper tail, and two tail calculations. Supports strict and equal to inequalities. Also provided on the graph is the mean and variance of the distribution. Several distributions can share one graph, and graphs can be drawn with either base graphics or 'ggplot2'.
 }
+\section{Learn more}{
+
+\itemize{
+\item \code{vignette("visualize")} explains how to read a graph and ask for a region.
+\item \code{vignette("strict-bounds")} shows when \code{<} and \code{<=} differ.
+\item \code{vignette("choosing-a-distribution")} helps to find the right distribution.
+\item \code{vignette("comparing-distributions")} puts several of them on one graph.
+\item \code{\link[=visualize.app]{visualize.app()}} opens an app to explore them.
+}
+}
+
 \examples{
+# Each distribution has its own function.
+visualize.binom(stat = 2, size = 4, prob = .5, section = "lower", strict = TRUE)
 
-## visualize.it acts as the general wrapper.
-## For guided application of visualize, see the visualize.distr_name list.
-# Binomial distribution evaluated at lower tail.
-visualize.it(dist = 'binom', stat = 2, params = list(size = 4,prob = .5),
-             section ="lower", strict = TRUE)
-visualize.binom(stat = 2, size = 4, prob =.5, section ="lower", strict = TRUE)
+# Shade the region between two statistics.
+visualize.norm(stat = c(-1, 1), mu = 0, sd = 1, section = "bounded")
 
-# Set to shade inbetween a bounded region.
-visualize.it(dist = 'norm', stat = c(-1, 1), list(mu = 0, sd = 1), section="bounded")
-visualize.norm(stat = c(-1, 1), mu = 0, sd = 1, section ="bounded")
-
-# Gamma distribution evaluated at upper tail.
-visualize.it(dist = 'gamma', stat = 2, params = list(alpha = 2, theta = 1), section="upper")
-visualize.gamma(stat = 2, alpha = 2, theta = 1, section="upper")
-
-
+# visualize.it() does the same for a distribution given by its name in R.
+visualize.it(dist = "norm", stat = c(-1, 1), list(mu = 0, sd = 1), section = "bounded")
 }
 \seealso{
 Useful links:
@@ -39,6 +41,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: James Balamuta \email{james.balamuta@gmail.com} (\href{https://orcid.org/0000-0003-2826-8458}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item James Balamuta \email{james.balamuta@gmail.com} (\href{https://orcid.org/0000-0003-2826-8458}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

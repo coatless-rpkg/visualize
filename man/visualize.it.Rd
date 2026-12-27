@@ -2,80 +2,103 @@
 % Please edit documentation in R/visualize.it.R
 \name{visualize.it}
 \alias{visualize.it}
-\title{Visualize's Processing Function}
+\title{Graph Any Supported Distribution}
 \usage{
 visualize.it(
   dist = "norm",
   stat = c(0, 1),
   params = list(mu = 0, sd = 1),
-  section = "lower",
-  strict = c(0, 1)
+  section = if (length(stat) > 1) "bounded" else "lower",
+  strict = c(0, 1),
+  fill = NULL,
+  outline = NULL,
+  engine = NULL
 )
 }
 \arguments{
-\item{dist}{a string that should be contain a supported probability
-distributions name in R. Supported continuous distributions: \code{"beta"},
-\code{"chisq"}, \code{"exp"}, \code{"gamma"}, \code{"norm"}, and
-\code{"unif"}. Supported discrete distributions: \code{"binom"},
-\code{"geom"}, \code{"hyper"}, \code{"nbinom"}, and \code{"pois"}.}
+\item{dist}{Name of the distribution in R, such as \code{"norm"} or \code{"binom"}.
+\link{visualize.distributions} lists all of them.}
 
-\item{stat}{a statistic to obtain the probability from. When using the
-"bounded" condition, you must supply the parameter as \code{stat = c(lower_bound, upper_bound)}. Otherwise, a simple \code{stat = desired_point} will suffice.}
+\item{stat}{The statistic that marks the edge of the region. Bounded and
+two-tailed regions need two, as in \code{stat = c(-1.96, 1.96)}.}
 
-\item{params}{A list that must contain the necessary parameters for each
-distribution. For example, \code{params = list(mu = 1, sd = 1)} would be for
-a normal distribution with mean 1 and standard deviation 1. If you are not
-aware of the parameters for the distribution, consider using the
-\code{visualize.dist} functions listed under the "See Also" section.}
+\item{params}{A list with the parameters of the distribution, such as
+\code{list(mu = 0, sd = 1)}. Use the names of the arguments in the matching
+function or those that R uses, such as \code{mean} for \code{mu}, in any order.
+Values without a name are taken in the order of the matching function.}
 
-\item{section}{Select how you want the statistic(s) evaluated via
-\verb{section=} either \code{"lower"},\code{"bounded"}, \code{"upper"},
-or\code{"tails"}.}
+\item{section}{Which region to highlight: \code{"lower"} for everything up to
+\code{stat}, \code{"upper"} for everything from \code{stat} on, \code{"bounded"} for the
+values between two statistics, or \code{"tails"} for the values outside them.}
 
-\item{strict}{Determines whether the probability will be generated as a
-strict (<, >) or equal to (<=, >=) inequality. \verb{strict=} requires
-either values = 0 or =FALSE for strict OR values =1 or =TRUE for equal to.
-For bounded condition use: \code{strict=c(0,1)} or
-\code{strict=c(FALSE,TRUE)}.}
+\item{strict}{Whether to leave out the statistic itself. \code{FALSE} or \code{0}
+draws \code{<=} and \code{>=}, \code{TRUE} or \code{1} draws \code{<} and \code{>}.
+Give two values to treat each side of a bounded or two-tailed region on
+its own, as in \code{strict = c(TRUE, FALSE)}. Only discrete distributions use
+this, because a single value has no probability in a continuous one.}
+
+\item{fill}{Color of the highlighted region.}
+
+\item{outline}{Color of its outline and of the marks below the axis.}
+
+\item{engine}{How to draw. \code{"base"} uses base graphics. \code{"ggplot2"} returns
+a ggplot that you can add to, and needs the ggplot2 package. \code{"none"}
+returns the numbers without drawing.}
 }
 \value{
-Returns a plot of the distribution according to the conditions
-supplied.
+With base graphics, a result that holds the probability, the mean,
+the variance and the plotted data, returned invisibly. See
+\link{visualize-result}. With \code{engine = "ggplot2"}, a ggplot.
 }
 \description{
-Acts as a director of traffic and first line of error handling regarding
-submitted visualization requests. This function should only be used by
-advanced users.
+Draws a distribution by its name in R, highlights a region and reports its
+probability. The functions named after a distribution, such as
+\code{\link[=visualize.norm]{visualize.norm()}}, do the same with named parameters.
 }
+\details{
+One default differs. For two statistics of a discrete distribution,
+\code{strict = c(0, 1)} leaves out the upper one, as in earlier versions. The
+functions named after a distribution include both.
+}
+\section{Options}{
+
+\code{fill}, \code{outline} and \code{engine} can be set for a whole session or document,
+as in \code{options(visualize.fill = "seagreen", visualize.engine = "ggplot2")}.
+An argument in the call always wins.
+}
+
 \examples{
+# Defaults to the lower tail.
+visualize.it(dist = "norm", stat = 1, list(mu = 3, sd = 2))
 
-# Defaults to lower tail evaluation
-visualize.it(dist = 'norm', stat = 1, list(mu = 3 , sd = 2), section = "lower")
+# Highlight the upper tail.
+visualize.it(dist = "norm", stat = 1, list(mu = 3, sd = 2), section = "upper")
 
-# Set to evaluate the upper tail.
-visualize.it(dist = 'norm', stat = 1, list(mu=3,sd=2),section="upper")
+# Highlight what lies between two statistics.
+visualize.it(dist = "norm", stat = c(-1, 1), list(mu = 0, sd = 1), section = "bounded")
 
-# Set to shade inbetween a bounded region.
-visualize.it(dist = 'norm', stat = c(-1,1), list(mu=0,sd=1), section="bounded")
+# Leave out the lower statistic, but not the upper one.
+visualize.it(dist = "binom", stat = c(1, 3), params = list(size = 4, prob = .5),
+             section = "bounded", strict = c(TRUE, FALSE))
 
-# Gamma distribution evaluated at upper tail.
-visualize.it(dist = 'gamma', stat = 2, params = list(alpha=2,beta=1),section="upper")
-
-# Binomial distribution evaluated at lower tail.
-visualize.it('binom', stat = 2, params = list(n=4,p=.5))
-
-
+# Choose your own colors.
+visualize.it(dist = "pois", stat = 2, params = list(lambda = 3.5),
+             fill = "seagreen", outline = "black")
 }
 \references{
-http://cran.r-project.org/web/views/Distributions.html
+\url{https://cran.r-project.org/view=Distributions}
 }
 \seealso{
-\code{\link[=visualize.beta]{visualize.beta()}}, \code{\link[=visualize.chisq]{visualize.chisq()}},
-\code{\link[=visualize.exp]{visualize.exp()}}, \code{\link[=visualize.gamma]{visualize.gamma()}},
-\code{\link[=visualize.norm]{visualize.norm()}}, \code{\link[=visualize.unif]{visualize.unif()}},
-\code{\link[=visualize.binom]{visualize.binom()}}, \code{\link[=visualize.geom]{visualize.geom()}},
-\code{\link[=visualize.hyper]{visualize.hyper()}}, \code{\link[=visualize.nbinom]{visualize.nbinom()}},
-\code{\link[=visualize.pois]{visualize.pois()}}.
+\code{\link[=visualize.compare]{visualize.compare()}} to draw several distributions on one graph.
+
+Continuous distributions: \code{\link[=visualize.beta]{visualize.beta()}}, \code{\link[=visualize.cauchy]{visualize.cauchy()}},
+\code{\link[=visualize.chisq]{visualize.chisq()}}, \code{\link[=visualize.exp]{visualize.exp()}}, \code{\link[=visualize.f]{visualize.f()}},
+\code{\link[=visualize.gamma]{visualize.gamma()}}, \code{\link[=visualize.lnorm]{visualize.lnorm()}}, \code{\link[=visualize.logis]{visualize.logis()}},
+\code{\link[=visualize.norm]{visualize.norm()}}, \code{\link[=visualize.t]{visualize.t()}}, \code{\link[=visualize.unif]{visualize.unif()}}.
+
+Discrete distributions: \code{\link[=visualize.binom]{visualize.binom()}}, \code{\link[=visualize.geom]{visualize.geom()}},
+\code{\link[=visualize.hyper]{visualize.hyper()}}, \code{\link[=visualize.nbinom]{visualize.nbinom()}}, \code{\link[=visualize.pois]{visualize.pois()}},
+\code{\link[=visualize.wilcox]{visualize.wilcox()}}.
 }
 \author{
 James Balamuta

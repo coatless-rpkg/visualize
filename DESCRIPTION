@@ -1,23 +1,40 @@
 Package: visualize
 Type: Package
 Title: Graph Probability Distributions with User Supplied Parameters and Statistics
-Version: 4.5.0
-Depends: R (>= 4.0.0)
+Version: 5.0.0
 Authors@R: c(
-    person("James", "Balamuta", 
-           role = c("aut", "cph", "cre"), 
-	         email = "james.balamuta@gmail.com", 
+    person("James", "Balamuta",
+           role = c("aut", "cph", "cre"),
+           email = "james.balamuta@gmail.com",
            comment = c(ORCID = "0000-0003-2826-8458")
-	         )
-	  )
+           )
+    )
 Description: Graphs the pdf or pmf and highlights what area or probability is
     present in user defined locations. Visualize is able to provide lower tail,
     bounded, upper tail, and two tail calculations. Supports strict and equal
-    to inequalities.  Also provided on the graph is the mean and variance of
-    the distribution. 
+    to inequalities. Also provided on the graph is the mean and variance of
+    the distribution. Several distributions can share one graph, and graphs can
+    be drawn with either base graphics or 'ggplot2'.
 License: MIT + file LICENSE
-URL: https://github.com/coatless-rpkg/visualize, https://thecoatlessprofessor.com/projects/visualize/, https://r-pkg.thecoatlessprofessor.com/visualize/
+URL: https://github.com/coatless-rpkg/visualize,
+    https://thecoatlessprofessor.com/projects/visualize/,
+    https://r-pkg.thecoatlessprofessor.com/visualize/
 BugReports: https://github.com/coatless-rpkg/visualize/issues
+Depends:
+    R (>= 4.0.0)
+Imports:
+    graphics,
+    grDevices,
+    grid,
+    stats
+Suggests:
+    bslib (>= 0.8.0),
+    ggplot2 (>= 3.4.0),
+    quarto (>= 1.5.1),
+    shiny (>= 1.8.0),
+    testthat (>= 3.1.7)
+VignetteBuilder: quarto
+Config/testthat/edition: 3
 Encoding: UTF-8
-RoxygenNote: 7.2.3
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0

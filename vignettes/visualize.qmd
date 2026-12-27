@@ -1,0 +1,123 @@
+---
+title: "Reading a graph"
+vignette: >
+  %\VignetteIndexEntry{Reading a graph}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    include-in-header: vignette-theme.html
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 7
+    fig.height: 4.3
+---
+
+visualize draws a probability distribution, fills the region you ask about, and
+writes its probability above the graph. This page shows how to read such a graph
+and how to ask your own questions.
+
+## The marks on a graph
+
+<figure><img class="only-light" src="../man/figures/anatomy.svg" alt="An annotated graph of a binomial distribution with 12 trials and a success probability of 0.5. The title names the distribution and its parameters. Below it stands the question and its answer: the probability of more than 4 and at most 8 is 0.733. The bars from 5 to 8 are filled, and their heights add up to 0.733. The other bars are gray. On the number line below the axis, an open dot at 4 means that 4 is left out, and a solid dot at 8 means that 8 counts. The last line gives the mean, 6, and the variance, 3." style="width: 100%;" /><img class="only-dark" src="../man/figures/anatomy-dark.svg" alt="An annotated graph of a binomial distribution with 12 trials and a success probability of 0.5. The title names the distribution and its parameters. Below it stands the question and its answer: the probability of more than 4 and at most 8 is 0.733. The bars from 5 to 8 are filled, and their heights add up to 0.733. The other bars are gray. On the number line below the axis, an open dot at 4 means that 4 is left out, and a solid dot at 8 means that 8 counts. The last line gives the mean, 6, and the variance, 3." style="width: 100%;" /><figcaption>Twelve flips of a fair coin: how likely are more than 4 and at most 8 heads?</figcaption></figure>
+
+The number line below the axis shows which values count. An open dot leaves its
+value out, and a solid dot includes it. An arrow in place of a dot means that the
+region goes on past the edge of the graph.
+
+With bars, the probability is the sum of the heights of the filled bars. Under a
+curve, it is the filled area.
+
+## Your first graph
+
+Every distribution has its own function. `visualize.norm()` draws the normal
+distribution, and `stat` is the value where the region ends.
+
+```{r}
+#| fig-alt: "The normal distribution with mean 0 and standard deviation 1. The area up to 1.96 is filled, and its probability is 0.975."
+library(visualize)
+visualize.norm(stat = 1.96)
+```
+
+So 97.5% of all values are at most 1.96.
+
+The other arguments are the parameters of the distribution. Say the scores of a
+test have a mean of 100 and a standard deviation of 15. How many people score
+between 85 and 115?
+
+```{r}
+#| fig-alt: "The normal distribution with mean 100 and standard deviation 15. The area from 85 to 115 is filled, and its probability is 0.683."
+visualize.norm(stat = c(85, 115), mu = 100, sd = 15, section = "bounded")
+```
+
+## Choose a region
+
+`section` says which part of the distribution you want. A region with two ends
+needs two statistics.
+
+<figure><img class="only-light" src="../man/figures/regions.svg" alt="Four graphs of the standard normal distribution, one for each value of section. Lower tail: everything up to 1 is filled, probability 0.841. Between: from minus 1 to 1, probability 0.683. Upper tail: everything from 1 on, probability 0.159. Both tails: everything up to minus 1 and from 1 on, probability 0.317." style="width: 100%;" /><img class="only-dark" src="../man/figures/regions-dark.svg" alt="Four graphs of the standard normal distribution, one for each value of section. Lower tail: everything up to 1 is filled, probability 0.841. Between: from minus 1 to 1, probability 0.683. Upper tail: everything from 1 on, probability 0.159. Both tails: everything up to minus 1 and from 1 on, probability 0.317." style="width: 100%;" /><figcaption>The four regions of the standard normal distribution.</figcaption></figure>
+
+A two-sided test asks about both tails. This is the p-value of a t statistic of
+2.3 with 14 degrees of freedom:
+
+```{r}
+#| fig-alt: "The t distribution with 14 degrees of freedom. The areas up to minus 2.3 and from 2.3 on are filled, and their probability is 0.0374."
+visualize.t(stat = c(-2.3, 2.3), df = 14, section = "tails")
+```
+
+For counts, `strict` decides whether the statistic itself is part of the region.
+[Less than or at most?](strict-bounds.html) explains when that matters.
+
+## Get the numbers
+
+The functions return what they show. Store the result to use it later:
+
+```{r}
+result <- visualize.binom(stat = 8, size = 12, prob = 0.5, section = "upper", engine = "none")
+result
+result$probability
+```
+
+`engine = "none"` leaves out the graph. `plot(result)` draws it when you need it.
+
+## Change the look
+
+`fill` and `outline` are the colors of the region:
+
+::: {.keep-colors}
+```{r}
+#| fig-alt: "The standard normal distribution. The area from 1 on is filled in light green with a dark green outline, and its probability is 0.159."
+visualize.norm(stat = 1, section = "upper", fill = "#A5D6A7", outline = "#1B5E20")
+```
+:::
+
+To change them for a whole document, set
+`options(visualize.fill = "#A5D6A7", visualize.outline = "#1B5E20")` at the top.
+
+If you use ggplot2, `engine = "ggplot2"` returns a plot that you can add to:
+
+```{r}
+#| eval: !expr requireNamespace("ggplot2", quietly = TRUE)
+#| fig-alt: "The same graph drawn with ggplot2, in the default colors, with the words about 1 in 6 next to the filled area."
+visualize.norm(stat = 1, section = "upper", engine = "ggplot2") +
+  ggplot2::annotate("text", x = 2.2, y = 0.12, label = "about 1 in 6")
+```
+
+## Move things around
+
+`visualize.app()` opens an app with a slider for every parameter and for the
+statistic. Move them, or click on the graph, and watch the probability change.
+The app also
+[runs in your web browser](https://r-pkg.thecoatlessprofessor.com/visualize/demo/),
+without R.
+
+## Where to go next
+
+- [Less than or at most?](strict-bounds.html): when it matters whether the
+  statistic itself counts.
+- [Choosing a distribution](choosing-a-distribution.html): which of the 17
+  distributions fits your question.
+- [Comparing distributions](comparing-distributions.html): several of them on
+  one graph.

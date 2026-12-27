@@ -4,39 +4,56 @@
 \alias{visualize.gamma}
 \title{Visualize Gamma Distribution}
 \usage{
-visualize.gamma(stat = 1, alpha = 1, theta = 1, section = "lower")
+visualize.gamma(
+  stat = 1,
+  alpha = 1,
+  theta = 1,
+  section = "lower",
+  fill = NULL,
+  outline = NULL,
+  engine = NULL
+)
 }
 \arguments{
-\item{stat}{a statistic to obtain the probability from. When using the
-"bounded" condition, you must supply the parameter as \code{stat = c(lower_bound, upper_bound)}. Otherwise, a simple \code{stat = desired_point} will suffice.}
+\item{stat}{The statistic that marks the edge of the region. Bounded and
+two-tailed regions need two, as in \code{stat = c(-1.96, 1.96)}.}
 
-\item{alpha}{\code{alpha} is considered to be \emph{shape} by R's
-implementation of the gamma distribution. \code{alpha} must be greater than
-0.}
+\item{alpha}{Shape of the distribution, called \code{shape} in \code{\link[=dgamma]{dgamma()}}. Must be
+greater than 0.}
 
-\item{theta}{\code{theta} is considered to be \emph{rate} by R's
-implementation of the gamma distribution. \code{theta} must be greater than
-0.}
+\item{theta}{Rate of the distribution, called \code{rate} in \code{\link[=dgamma]{dgamma()}}. The mean
+is \code{alpha / theta}. Must be greater than 0.}
 
-\item{section}{Select how you want the statistic(s) evaluated via
-\verb{section=} either \code{"lower"},\code{"bounded"}, \code{"upper"},
-or\code{"tails"}.}
+\item{section}{Which region to highlight: \code{"lower"} for everything up to
+\code{stat}, \code{"upper"} for everything from \code{stat} on, \code{"bounded"} for the
+values between two statistics, or \code{"tails"} for the values outside them.}
+
+\item{fill}{Color of the highlighted region.}
+
+\item{outline}{Color of its outline and of the marks below the axis.}
+
+\item{engine}{How to draw. \code{"base"} uses base graphics. \code{"ggplot2"} returns
+a ggplot that you can add to, and needs the ggplot2 package. \code{"none"}
+returns the numbers without drawing.}
+}
+\value{
+With base graphics, a result that holds the probability, the mean,
+the variance and the plotted data, returned invisibly. See
+\link{visualize-result}. With \code{engine = "ggplot2"}, a ggplot.
 }
 \description{
-Generates a plot of the Gamma distribution with user specified parameters.
+Draws the gamma distribution, which describes the waiting time until several
+events. A region is highlighted and its probability reported.
 }
 \examples{
-
 # Evaluate lower tail.
-visualize.gamma(stat = 1, alpha = 3, theta = 1, section = "lower") 
+visualize.gamma(stat = 1, alpha = 3, theta = 1, section = "lower")
 
 # Evaluate bounded section.
-visualize.gamma(stat = c(0.75,1), alpha = 3, theta = 1, section = "bounded") 
+visualize.gamma(stat = c(0.75, 1), alpha = 3, theta = 1, section = "bounded")
 
 # Evaluate upper tail.
-visualize.gamma(stat = 1, alpha = 3, theta = 1, section = "upper") 
-
-
+visualize.gamma(stat = 1, alpha = 3, theta = 1, section = "upper")
 }
 \seealso{
 \code{\link[=visualize.it]{visualize.it()}}, \code{\link[=dgamma]{dgamma()}}.

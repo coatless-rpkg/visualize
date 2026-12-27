@@ -1,0 +1,117 @@
+/* The bar at the top looks like the one in the app, in both themes. */
+:root .navbar {
+  --bs-navbar-color: rgba(255, 255, 255, 0.85);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.4);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background: #13294B;
+  border-bottom: 3px solid #FF5F05;
+}
+
+:root .navbar .nav-text {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+:root .navbar .nav-link {
+  white-space: nowrap;
+}
+
+/* The hexagon of the logo, left of the name of the package. */
+:root .navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.4rem 0.4rem -0.4rem 0;
+  vertical-align: -0.1rem;
+  background: url("favicon.svg") center / contain no-repeat;
+}
+
+/* The links need all of the bar just before it folds up. */
+@media (min-width: 992px) and (max-width: 1060px) {
+  :root .navbar-brand::before {
+    display: none;
+  }
+}
+
+.page-header picture > img {
+  margin-left: 1.5rem;
+}
+
+/* Figures in the articles come as a light and a dark image. Show the one that
+   matches the light switch, which sets data-bs-theme on <html>. */
+.only-dark {
+  display: none;
+}
+
+[data-bs-theme="dark"] .only-light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .only-dark {
+  display: inline;
+}
+
+/* Graphs from R code are drawn for a white page. In the dark theme, swap light
+   and dark but keep the colors. */
+.cell-output-display img,
+.r-plt img,
+img[src*="figures/README-"] {
+  border-radius: 8px;
+}
+
+[data-bs-theme="dark"] .cell-output-display img,
+[data-bs-theme="dark"] .r-plt img,
+[data-bs-theme="dark"] img[src*="figures/README-"] {
+  filter: invert(0.88) hue-rotate(180deg) saturate(1.5) contrast(1.05);
+  opacity: 1;
+}
+
+/* Except where the text names the colors of a graph. */
+[data-bs-theme="dark"] .keep-colors .cell-output-display img {
+  filter: none;
+}
+
+figcaption {
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+/* Keep names of functions in one piece. */
+code {
+  hyphens: manual;
+}
+
+/* On a phone, figures and tables keep a readable size and scroll sideways. */
+@media (max-width: 600px) {
+  main figure,
+  main p:has(> picture),
+  main table {
+    overflow-x: auto;
+  }
+
+  main figure > img,
+  main p > picture > img {
+    min-width: 600px;
+  }
+
+  .page-header picture > img {
+    width: 110px;
+  }
+
+  main figcaption {
+    position: sticky;
+    left: 0;
+  }
+
+  main table {
+    display: block;
+  }
+
+  main td {
+    min-width: 8.5rem;
+  }
+}

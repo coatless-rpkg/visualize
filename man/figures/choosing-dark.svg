@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 598" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="A guide to all 17 distributions, by what you look at. A count, drawn with bars: binomial for successes in n trials, hypergeometric for draws without replacement, geometric for failures before a success, negative binomial for failures before r successes, Poisson for events in a period. A measurement, drawn with a curve: normal for sums and averages, uniform when all values are equally likely, exponential for the time until the next event, gamma for the time until several events, beta for a share between 0 and 1, log-normal for products such as incomes, logistic like the normal one but with longer tails, Cauchy for tails too long for a mean. A test statistic: Student's t for means with unknown spread, chi-squared for variances and count tables, F for ratios of variances, Wilcoxon for the ranks of two groups.">
+<path d="M380 34V46H130V54" fill="none" stroke="#75818F" stroke-width="1.5"/>
+<path d="M380 34V46H380V54" fill="none" stroke="#75818F" stroke-width="1.5"/>
+<path d="M380 34V46H630V54" fill="none" stroke="#75818F" stroke-width="1.5"/>
+<path d="M125 53h10l-5 8zM375 53h10l-5 8zM625 53h10l-5 8z" fill="#75818F"/>
+<rect x="270" y="4" width="220" height="32" rx="16" fill="#3577C4"/>
+<text x="380" y="25" fill="#FFFFFF" font-size="15" font-weight="600" text-anchor="middle">What do you look at?</text>
+<rect x="8" y="62" width="244" height="357" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M8 72a10 10 0 0 1 10 -10h224a10 10 0 0 1 10 10v44h-244z" fill="#263244"/>
+<text x="130" y="86" fill="#E8EBF0" font-size="15.5" font-weight="700" text-anchor="middle">A count</text>
+<text x="130" y="105" fill="#B1BAC7" font-size="12.5" text-anchor="middle">0, 1, 2 and so on: bars</text>
+<path d="M21.4 163V163H24.1V163ZM25 163V162.6H27.7V163ZM28.5 163V160.6H31.2V163ZM32 163V154.9H34.7V163ZM35.6 163V144.8H38.3V163ZM39.1 163V133.9H41.8V163ZM42.7 163V129H45.3V163ZM46.2 163V133.9H48.9V163ZM49.7 163V144.8H52.4V163ZM53.3 163V154.9H56V163ZM56.8 163V160.6H59.5V163ZM60.3 163V162.6H63V163ZM63.9 163V163H66.6V163Z" fill="#3577C4"/>
+<path d="M15 163H73" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="82" y="142" fill="#E8EBF0" font-size="14" font-weight="600">Binomial</text>
+<text x="82" y="160" fill="#B1BAC7" font-size="12.5">successes in n trials</text>
+<path d="M21.6 220V220H25V220ZM26.2 220V219.7H29.6V220ZM30.8 220V216.5H34.2V220ZM35.4 220V203.8H38.8V220ZM40 220V186H43.4V220ZM44.6 220V186H48V220ZM49.2 220V203.8H52.6V220ZM53.8 220V216.5H57.2V220ZM58.4 220V219.7H61.8V220ZM63 220V220H66.4V220Z" fill="#3577C4"/>
+<path d="M15 220H73" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="82" y="199" fill="#E8EBF0" font-size="14" font-weight="600">Hypergeometric</text>
+<text x="82" y="217" fill="#B1BAC7" font-size="12.5">draws without replacement</text>
+<path d="M21.6 277V243H25V277ZM26.2 277V254.9H29.6V277ZM30.8 277V262.6H34.2V277ZM35.4 277V267.7H38.8V277ZM40 277V270.9H43.4V277ZM44.6 277V273.1H48V277ZM49.2 277V274.4H52.6V277ZM53.8 277V275.3H57.2V277ZM58.4 277V275.9H61.8V277ZM63 277V276.3H66.4V277Z" fill="#3577C4"/>
+<path d="M15 277H73" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="82" y="256" fill="#E8EBF0" font-size="14" font-weight="600">Geometric</text>
+<text x="82" y="274" fill="#B1BAC7" font-size="12.5">failures before a success</text>
+<path d="M21.5 334V311.3H24.4V334ZM25.3 334V300H28.2V334ZM29.1 334V300H32V334ZM33 334V305.7H35.9V334ZM36.8 334V312.8H39.7V334ZM40.6 334V319.1H43.5V334ZM44.5 334V324.1H47.4V334ZM48.3 334V327.6H51.2V334ZM52.1 334V330H55V334ZM56 334V331.6H58.9V334ZM59.8 334V332.5H62.7V334ZM63.6 334V333.1H66.5V334Z" fill="#3577C4"/>
+<path d="M15 334H73" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="82" y="313" fill="#E8EBF0" font-size="14" font-weight="600">Negative binomial</text>
+<text x="82" y="331" fill="#B1BAC7" font-size="12.5">failures before r successes</text>
+<path d="M21.5 391V383.4H24.7V391ZM25.7 391V368.3H28.9V391ZM29.9 391V357H33V391ZM34 391V357H37.2V391ZM38.2 391V365.5H41.4V391ZM42.4 391V375.7H45.6V391ZM46.6 391V383.4H49.8V391ZM50.8 391V387.7H54V391ZM55 391V389.8H58.1V391ZM59.1 391V390.6H62.3V391ZM63.3 391V390.9H66.5V391Z" fill="#3577C4"/>
+<path d="M15 391H73" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="82" y="370" fill="#E8EBF0" font-size="14" font-weight="600">Poisson</text>
+<text x="82" y="388" fill="#B1BAC7" font-size="12.5">events in a period</text>
+<rect x="258" y="62" width="244" height="528" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M258 72a10 10 0 0 1 10 -10h224a10 10 0 0 1 10 10v44h-244z" fill="#263244"/>
+<text x="380" y="86" fill="#E8EBF0" font-size="15.5" font-weight="700" text-anchor="middle">A measurement</text>
+<text x="380" y="105" fill="#B1BAC7" font-size="12.5" text-anchor="middle">any value: a curve</text>
+<path d="M271 162.8L274.1 162.4L276.5 161.5L278.6 160L280.5 157.7L282.2 154.9L283.9 151.1L288.8 137.1L290.5 132.9L291.5 131.2L292.3 130L293.2 129.2L294 129L294.8 129.2L295.7 130L296.5 131.2L297.5 132.9L299.2 137.1L304.1 151.1L305.8 154.9L307.5 157.7L309.4 160L311.5 161.5L313.9 162.4L317 162.8" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 163H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="142" fill="#E8EBF0" font-size="14" font-weight="600">Normal</text>
+<text x="332" y="160" fill="#B1BAC7" font-size="12.5">sums and averages</text>
+<path d="M276.3 220L276.3 186L311.7 186L311.7 220" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 220H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="199" fill="#E8EBF0" font-size="14" font-weight="600">Uniform</text>
+<text x="332" y="217" fill="#B1BAC7" font-size="12.5">all values equally likely</text>
+<path d="M271 277L271 243L272.5 248.1L274 252.5L275.7 256.6L277.5 260.1L279.3 263.2L281.3 265.9L283.5 268.2L285.8 270.2L288.2 271.8L290.9 273.1L294 274.2L297.4 275.1L301.1 275.7L305.4 276.2L316.9 276.8" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 277H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="256" fill="#E8EBF0" font-size="14" font-weight="600">Exponential</text>
+<text x="332" y="274" fill="#B1BAC7" font-size="12.5">time until the next event</text>
+<path d="M271 334L271.5 333.2L272 330.5L274.4 313.2L275.7 306L276.5 303.2L277.2 301.4L277.9 300.4L278.7 300L279.2 300.2L279.9 300.8L281.3 303.2L286.6 316.4L289.3 322L291.8 326L293.2 327.7L294.5 329L296.3 330.4L298.1 331.4L300.2 332.3L302.5 332.9L305 333.3L308.1 333.6L317 333.9" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 334H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="313" fill="#E8EBF0" font-size="14" font-weight="600">Gamma</text>
+<text x="332" y="331" fill="#B1BAC7" font-size="12.5">time until several events</text>
+<path d="M271 391L272.3 382.8L273.5 376L274.9 370.1L276.3 365.2L277.8 361.6L279.3 359L280.8 357.5L281.7 357.1L282.5 357L283.8 357.3L285.1 358L286.5 359.4L288 361.2L290.8 365.4L299.2 379.5L301.9 383.4L304.6 386.4L307.3 388.6L310.1 390.1L313.1 390.8L317 391" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 391H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="370" fill="#E8EBF0" font-size="14" font-weight="600">Beta</text>
+<text x="332" y="388" fill="#B1BAC7" font-size="12.5">a share between 0 and 1</text>
+<path d="M271 448L271.7 448L272 447.7L272.6 445.6L275.4 420.1L276.4 415.5L276.9 414.3L277.4 414L277.8 414.1L278.2 414.6L279.1 416.4L283.2 428.8L285.6 434.7L286.9 437.2L288.2 439.2L289.6 441L291.2 442.5L293 443.9L295.1 445L297.4 445.9L300 446.6L303 447.1L306.7 447.4L316.9 447.8" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 448H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="427" fill="#E8EBF0" font-size="14" font-weight="600">Log-normal</text>
+<text x="332" y="445" fill="#B1BAC7" font-size="12.5">products, such as incomes</text>
+<path d="M271 504.9L276.2 504.6L279.5 503.9L280.9 503.3L282 502.5L283.1 501.5L284.1 500.2L285.8 497L287.4 492.8L292.2 473.9L293.1 471.7L293.6 471.2L294 471L294.4 471.2L294.9 471.7L295.8 473.9L300.6 492.8L302.2 497L303.9 500.2L304.9 501.5L306 502.5L307.1 503.3L308.5 503.9L311.8 504.6L317 504.9" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 505H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="484" fill="#E8EBF0" font-size="14" font-weight="600">Logistic</text>
+<text x="332" y="502" fill="#B1BAC7" font-size="12.5">like normal, longer tails</text>
+<path d="M271 561.3L277.3 560.7L281.6 559.8L283.4 559L284.8 558.2L286 557.1L287 555.8L288.6 552.8L289.9 548.6L291.1 542.9L293 530.6L293.5 528.7L294 528L294.5 528.7L295 530.6L296.9 542.9L298.1 548.6L299.4 552.8L301 555.8L302 557.1L303.2 558.2L304.6 559L306.4 559.8L310.7 560.7L317 561.3" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M265 562H323" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="332" y="541" fill="#E8EBF0" font-size="14" font-weight="600">Cauchy</text>
+<text x="332" y="559" fill="#B1BAC7" font-size="12.5">tails too long for a mean</text>
+<rect x="508" y="62" width="244" height="300" rx="10" fill="#1A1F27" stroke="#3D4654" stroke-width="1.5"/>
+<path d="M508 72a10 10 0 0 1 10 -10h224a10 10 0 0 1 10 10v44h-244z" fill="#263244"/>
+<text x="630" y="86" fill="#E8EBF0" font-size="15.5" font-weight="700" text-anchor="middle">A test statistic</text>
+<text x="630" y="105" fill="#B1BAC7" font-size="12.5" text-anchor="middle">computed from data</text>
+<path d="M521 162.9L527 162.6L530.7 161.9L532 161.4L533.3 160.6L534.5 159.6L535.4 158.4L536.9 155.6L538.1 152L539.5 146.5L542.4 132.4L543.2 129.8L543.6 129.2L544 129L544.4 129.2L544.8 129.8L545.6 132.4L548.5 146.5L549.9 152L551.1 155.6L552.6 158.4L553.5 159.6L554.7 160.6L556 161.4L557.3 161.9L561 162.6L567 162.9" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M515 163H573" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="582" y="142" fill="#E8EBF0" font-size="14" font-weight="600">Student's t</text>
+<text x="582" y="160" fill="#B1BAC7" font-size="12.5">means, spread unknown</text>
+<path d="M521 220L521.9 205.1L523 194.1L523.6 190.4L524.3 187.9L524.9 186.5L525.3 186.1L525.7 186L526.2 186.2L526.7 186.7L527.9 188.8L533 201.7L535.8 207.6L538.6 211.8L540.1 213.5L541.7 215L543.5 216.3L545.6 217.4L547.9 218.3L550.6 218.9L553.4 219.4L556.9 219.7L567 219.9" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M515 220H573" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="582" y="199" fill="#E8EBF0" font-size="14" font-weight="600">Chi-squared</text>
+<text x="582" y="217" fill="#B1BAC7" font-size="12.5">variances, count tables</text>
+<path d="M521 277L522.6 257.6L523.4 250.2L524 246.9L524.5 244.7L525.1 243.4L525.7 243L526.1 243.1L526.5 243.5L527.6 245.3L532.2 257.2L534.9 262.9L536.2 265.2L537.7 267.2L539.3 269.1L541 270.6L543 272L545.1 273.2L547.6 274.1L550.4 274.9L553.6 275.6L557.3 276L567 276.6" fill="#3577C4" fill-opacity="0.22" stroke="#3577C4" stroke-width="1.75"/>
+<path d="M515 277H573" fill="none" stroke="#3577C4" stroke-width="1.25"/>
+<text x="582" y="256" fill="#E8EBF0" font-size="14" font-weight="600">F</text>
+<text x="582" y="274" fill="#B1BAC7" font-size="12.5">ratios of variances</text>
+<path d="M521.2 334V332.3H522.6V334ZM523 334V332.3H524.3V334ZM524.8 334V330.6H526.1V334ZM526.5 334V328.9H527.9V334ZM528.3 334V325.5H529.6V334ZM530.1 334V322.1H531.4V334ZM531.8 334V318.7H533.2V334ZM533.6 334V315.3H534.9V334ZM535.4 334V310.2H536.7V334ZM537.1 334V306.8H538.5V334ZM538.9 334V303.4H540.2V334ZM540.7 334V301.7H542V334ZM542.4 334V300H543.8V334ZM544.2 334V300H545.6V334ZM546 334V301.7H547.3V334ZM547.8 334V303.4H549.1V334ZM549.5 334V306.8H550.9V334ZM551.3 334V310.2H552.6V334ZM553.1 334V315.3H554.4V334ZM554.8 334V318.7H556.2V334ZM556.6 334V322.1H557.9V334ZM558.4 334V325.5H559.7V334ZM560.1 334V328.9H561.5V334ZM561.9 334V330.6H563.2V334ZM563.7 334V332.3H565V334ZM565.4 334V332.3H566.8V334Z" fill="#3577C4"/>
+<path d="M515 334H573" fill="none" stroke="#3D4654" stroke-width="1.25"/>
+<text x="582" y="313" fill="#E8EBF0" font-size="14" font-weight="600">Wilcoxon rank sum</text>
+<text x="582" y="331" fill="#B1BAC7" font-size="12.5">ranks of two groups</text>
+</svg>

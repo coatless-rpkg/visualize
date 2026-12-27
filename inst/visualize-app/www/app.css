@@ -1,0 +1,165 @@
+/* Colors. Blue marks what is set, orange marks the cutoffs, as in the graph. */
+:root {
+  --v-blue: #13294b;
+  --v-orange: #ff5f05;
+  --v-accent: var(--v-blue);
+  --v-page: #f4f5f8;
+  --v-card: #ffffff;
+  --v-tint: #eaeff7;
+  --v-muted: #5b6472;
+}
+[data-bs-theme="dark"] {
+  --v-orange: #ff7a2e;
+  --v-accent: #6ba4ec;
+  --v-page: #0f1217;
+  --v-card: #191d24;
+  --v-tint: #22304a;
+  --v-muted: #a3acb9;
+}
+body { background: var(--v-page); }
+.card { --bs-card-bg: var(--v-card); }
+.bslib-sidebar-layout { --bslib-sidebar-bg: var(--v-card); }
+.hint { margin-bottom: .5rem; color: var(--v-muted); font-size: .85rem; line-height: 1.4; }
+
+/* Bar at the top, blue in both modes. */
+.navbar.navbar {
+  --bs-navbar-color: rgb(255 255 255 / 80%);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: rgb(255 255 255 / 40%);
+  --bslib-navbar-default-bg: var(--v-blue);
+  background: var(--v-blue);
+  border-bottom: 3px solid var(--v-orange);
+  color: #fff;
+}
+.navbar.navbar .nav-link { color: var(--bs-navbar-color); }
+.navbar.navbar .nav-link:is(.active, :hover) { color: #fff; }
+.navbar .navbar-toggler-icon, .navbar .navbar-toggle .icon-bar { filter: brightness(0) invert(1); }
+.navbar-brand img { margin: -.3rem .4rem -.3rem 0; }
+.navbar bslib-input-dark-mode { --text-1: #fff !important; --text-2: #fff !important; }
+
+/* A number box with its slider. */
+.sidebar-content { gap: .9rem; }
+.number-slider .form-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  margin: 0;
+}
+.number-slider label { margin: 0; font-size: .9rem; line-height: 1.25; }
+.number-slider input[type="number"] { flex: none; width: 6rem; padding: .2rem .5rem; }
+.number-slider { --slider: var(--v-accent); margin-bottom: .75rem; }
+.cutoffs .number-slider { --slider: var(--v-orange); }
+.form-range { display: block; }
+.form-range::-webkit-slider-thumb { background: var(--slider); }
+.form-range::-moz-range-thumb { background: var(--slider); }
+.form-range::-webkit-slider-thumb:active { background: var(--slider); }
+.form-range::-moz-range-thumb:active { background: var(--slider); }
+
+/* Four tiles to pick the region. */
+.region-choice .form-group { width: 100%; margin: 0; }
+.region-choice .control-label { margin-bottom: .35rem; }
+.region-choice .shiny-options-group { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.region-choice .radio { margin: 0; padding: 0; }
+.region-choice .radio label {
+  display: block;
+  padding: .4rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .5rem;
+  font-size: .85rem;
+  text-align: center;
+  cursor: pointer;
+}
+.region-choice .radio input { position: absolute; opacity: 0; }
+.region-choice .radio label:hover { background: var(--v-tint); }
+.region-choice .radio label:has(input:checked) {
+  border-color: var(--v-accent);
+  box-shadow: 0 0 0 1px var(--v-accent);
+  background: var(--v-tint);
+  font-weight: 600;
+}
+.region-choice .radio label:has(input:focus-visible) { outline: 3px solid var(--v-orange); outline-offset: 2px; }
+.region-icon { display: block; width: 100%; height: 2rem; }
+.region-icon polygon { fill: var(--v-accent); }
+.region-icon polyline { fill: none; stroke: var(--v-muted); stroke-width: 1; }
+.sidebar .form-check-input:checked { background-color: var(--v-accent); border-color: var(--v-accent); }
+.cutoffs .bslib-input-switch { margin: -.35rem 0 .75rem; font-size: .9rem; }
+
+/* Results. */
+/* On phones bslib wants a single column, which breaks two boxes in a row. */
+.bslib-grid.grid { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: 1rem; }
+.bslib-value-box { min-width: 0; }
+.bslib-value-box > .card-body { padding: .8rem 1.1rem; }
+.bslib-value-box .value-box-area { padding: 0; justify-content: start; gap: .1rem; }
+.bslib-value-box .value-box-title { color: var(--v-muted); font-size: 1rem; }
+.bslib-value-box .value-box-value { margin: 0; font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+.code-card pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  white-space: pre-wrap;
+}
+.btn-outline-secondary { --bs-btn-color: var(--bs-body-color); --bs-btn-border-color: var(--v-muted); }
+.shiny-output-error-validation { padding: 2rem; color: var(--bs-body-color); }
+
+/* Comparison. */
+.rows { display: grid; gap: .75rem; }
+.row-card {
+  position: relative;
+  padding: .7rem .8rem .1rem;
+  border: 1px solid var(--bs-border-color);
+  border-left: 5px solid var(--slot);
+  border-radius: .5rem;
+}
+.row-card .number-slider { --slider: var(--slot); }
+.row-card .form-group { margin-bottom: .75rem; }
+.row-card .remove {
+  position: absolute;
+  top: .45rem;
+  right: .6rem;
+  padding: .1rem .4rem;
+  border: 0;
+  color: var(--v-muted);
+}
+.row-card .remove:hover { color: var(--bs-body-color); text-decoration: underline; }
+.rows .row-card:only-child .remove { display: none; }
+.table-card .table { --bs-table-bg: transparent; --bs-table-color: inherit; white-space: nowrap; }
+.table-card th { font-weight: 600; }
+.table-card thead th { color: var(--v-muted); font-size: .85rem; }
+.table-card .answer { font-weight: 600; }
+.table-card .card-body { padding: .4rem 1rem .8rem; overflow-x: auto; }
+.swatch { display: inline-block; width: 1.5rem; height: .25rem; border-radius: 2px; background: var(--slot); vertical-align: middle; }
+.swatch.discrete { width: .9rem; height: .9rem; }
+
+/* On a phone, the graph stays at the top while the controls pass below it. */
+@media (max-width: 575px) {
+  html { scroll-padding-top: max(50vh, 370px); }
+  .bslib-sidebar-layout[data-collapsible-mobile] { display: flex !important; flex-direction: column; }
+  .bslib-sidebar-layout > .main { display: contents; }
+  .bslib-sidebar-layout > .main > * { margin: 1rem; }
+  .bslib-sidebar-layout > .main > .plot-card[data-full-screen="false"] {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 45vh;
+    min-height: 340px !important;
+    margin: 0;
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+  .bslib-sidebar-layout > .sidebar { order: 1; }
+  .bslib-sidebar-layout > .main > :is(.table-card, .code-card) { order: 2; }
+
+  .code-card pre { font-size: .78rem; }
+  .table-card .card-body { padding: .25rem .5rem .5rem; }
+  .table-card .table { font-size: .8rem; white-space: normal; }
+  .table-card .table > :not(caption) > * > * { padding: .4rem .2rem; }
+  .swatch { width: 1.1rem; }
+  .table-card thead th { font-size: .75rem; }
+}
